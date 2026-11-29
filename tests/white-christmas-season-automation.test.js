@@ -40,7 +40,7 @@ test("rollover changes only campaign year, never normals or actual published dat
 test("2027 and 2028 previews preserve all published URLs and city-specific content",async()=>{
  const {rollSeasonMarkup}=await getSeason();
  const manifest=JSON.parse(get("public/white-christmas-route-manifest.json"));
- assert.equal(manifest.routes.length,65);
+ assert.equal(manifest.routes.length,67);
  for(const r of manifest.routes){
    const source=get(r.file);
    const actual2027=rollSeasonMarkup(source,2027);
@@ -62,7 +62,7 @@ test("2027 and 2028 previews preserve all published URLs and city-specific conte
 test("full build-time rollover is side-effect-free in dry-run mode",()=>{
  const output=JSON.parse(execFileSync(process.execPath,["scripts/roll-white-christmas-season.mjs","--year=2028","--dry-run"],{cwd:root,encoding:"utf8"}));
  assert.equal(output.year,2028);
- assert.equal(output.route_files,65);
+ assert.equal(output.route_files,67);
  assert.equal(output.dryRun,true);
  assert.ok(output.changed>=50,JSON.stringify(output));
 });

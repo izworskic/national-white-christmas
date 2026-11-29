@@ -319,6 +319,16 @@
       "kind": "city"
     },
     {
+      "route": "/national-tools/white-christmas/cities/new-york-ny/",
+      "file": "public/national-tools/white-christmas/cities/new-york-ny/index.html",
+      "kind": "city"
+    },
+    {
+      "route": "/national-tools/white-christmas/cities/philadelphia-pa/",
+      "file": "public/national-tools/white-christmas/cities/philadelphia-pa/index.html",
+      "kind": "city"
+    },
+    {
       "route": "/white-christmas-probability-map/",
       "file": "public/white-christmas-probability-map/index.html",
       "kind": "support"
