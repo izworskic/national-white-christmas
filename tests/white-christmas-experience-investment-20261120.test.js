@@ -31,7 +31,7 @@ test("forecast preserves the location-first decision while clarifying two differ
 });
 
 test("every city guide starts with a city-specific sourced snow-pattern reading", () => {
-  assert.equal(data.cities.length, 50);
+  assert.equal(data.cities.length, 52);
   for (const city of data.cities) {
     const html = read("public/national-tools/white-christmas/cities/" + city.slug + "/index.html");
     assert.match(html, /wc-city-guide/);

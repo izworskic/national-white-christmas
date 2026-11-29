@@ -9,11 +9,11 @@ const forecast=fs.readFileSync(path.join(root,"public/national-tools/white-chris
 const season=fs.readFileSync(path.join(root,"public/assets/white-christmas-season.js"),"utf8");
 const manifest=JSON.parse(fs.readFileSync(path.join(root,"public/white-christmas-route-manifest.json"),"utf8"));
 
-test("selective city expansion reaches 50 without turning into a doorway-page spray",()=>{
-  assert.equal(data.cities.length,50);
+test("selective city expansion reaches 52 without turning into a doorway-page spray",()=>{
+  assert.equal(data.cities.length,52);
   assert.ok(data.cities.length<=60);
   const slugs=new Set(data.cities.map(c=>c.slug));
-  assert.equal(slugs.size,50);
+  assert.equal(slugs.size,52);
   for(const c of data.cities){
     assert.ok(c.summary.length>120,c.slug);
     assert.equal(c.factors.length,3,c.slug);
@@ -29,8 +29,8 @@ test("growth pass concentrates on proven snow regions and destination searches",
   }
 });
 
-test("city hub exposes the 50-guide network and preserves direct local lookup",()=>{
-  assert.match(hub,/50 local guides/);
+test("city hub exposes the 52-guide network and preserves direct local lookup",()=>{
+  assert.match(hub,/52 local guides/);
   assert.match(hub,/name="q"/);
   assert.match(hub,/action="\/national-tools\/white-christmas\/"/);
   for(const c of data.cities)assert.match(hub,new RegExp("/cities/"+c.slug+"/"));
@@ -60,6 +60,6 @@ test("season logic visibly changes from early outlook to forecast window",()=>{
 
 test("every expanded city is registered in the published-route manifest",()=>{
   const routes=new Set(manifest.routes.filter(r=>r.kind==="city").map(r=>r.route));
-  assert.equal(routes.size,50);
+  assert.equal(routes.size,52);
   for(const c of data.cities)assert.ok(routes.has(`/national-tools/white-christmas/cities/${c.slug}/`),c.slug);
 });

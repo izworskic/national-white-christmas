@@ -16,7 +16,7 @@ test('White Christmas forecast answers 2026 snowfall intent without overstating 
   assert.match(forecast, /<title>Will It Snow on Christmas 2026\? Local Odds \| Chris Izworski<\/title>/);
   assert.match(forecast, /Christmas 2026 U\.S\. weather outlook/);
   assert.match(forecast, /Check historical local snow-cover odds now/i);
-  assert.match(forecast, /That is a White Christmas—not a claim that snow will fall on December 25/);
+  assert.match(forecast, /That is a White Christmas\. It is not a claim that snow will fall on December 25/);
   assert.match(forecast, /adds actual snowpack and short-range weather when those signals become meaningful/);
   assert.match(forecast, /It does not invent a months-ahead Christmas Day snowfall forecast/);
   assert.match(forecast, /<link rel="canonical" href="https:\/\/chrisizworski\.com\/national-tools\/white-christmas\/forecast\/">/);
