@@ -25,11 +25,11 @@ test('Question selection updates answer without inventing live data or a percent
  function node(id){if(!nodes.has(id))nodes.set(id,{textContent:''});return nodes.get(id);}
  const buttons=['falling','cover'].map(snowQuestion=>({
   dataset:{snowQuestion},properties:{},addEventListener(type,cb){this.action=cb;},
-  setAttribute(key,val){this.properties[key]=val;}
+  setAttribute(key,val){this.properties[key]=val;},getAttribute(key){return this.properties[key]??(key==='aria-pressed'&&snowQuestion==='falling'?'true':null);}
  }));
- const document={querySelectorAll(){return buttons;},getElementById:node};
+ const document={querySelectorAll(){return buttons;},getElementById:node,addEventListener(){}};
  const clock=class extends Date{static now(){return new Date('2026-10-20T15:00:00Z').getTime();}};
- vm.runInNewContext(script,{document,Date:clock});
+ vm.runInNewContext(script,{document,window:{addEventListener(){}},Date:clock});
  buttons[1].action();
  assert.equal(buttons[1].properties['aria-pressed'],'true');
  assert.equal(buttons[0].properties['aria-pressed'],'false');
@@ -43,11 +43,11 @@ test('Question selection updates answer without inventing live data or a percent
 test('the Christmas-week mode recommends source-based forecast, not an invented projection',()=>{
  const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
  const nodes=new Map(), buttons=['falling','cover'].map(snowQuestion=>({
-  dataset:{snowQuestion},addEventListener(type,cb){this.action=cb;},setAttribute(){}
+  dataset:{snowQuestion},addEventListener(type,cb){this.action=cb;},setAttribute(){},getAttribute(key){return key==='aria-pressed'&&snowQuestion==='falling'?'true':null;}
  }));
  const DateNear=class extends Date{static now(){return new Date('2026-12-22T14:00:00Z').getTime();}};
- const doc={querySelectorAll(){return buttons;},getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:''});return nodes.get(id);}};
- vm.runInNewContext(script,{document:doc,Date:DateNear});
+ const doc={querySelectorAll(){return buttons;},getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:''});return nodes.get(id);},addEventListener(){}};
+ vm.runInNewContext(script,{document:doc,window:{addEventListener(){}},Date:DateNear});
  buttons[0].action();
  assert.match(nodes.get('wc-question-status').textContent,/Check current NWS forecast/);
  assert.match(nodes.get('wc-question-answer-detail').textContent,/dated National Weather Service/);
