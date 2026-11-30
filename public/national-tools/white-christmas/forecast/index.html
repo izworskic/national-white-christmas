@@ -120,15 +120,15 @@
   function choose(which){
     const selected={...messages[which]};if(!selected.heading)return;
     const now=new Date(Date.now());const year=now.getUTCFullYear()+(now.getTime()>Date.UTC(now.getUTCFullYear(),11,25,23,59,59,999)?1:0);
-    const daysUntil=(Date.UTC(year,11,25,12)-now.getTime())/86400000;
-    if(which==='falling'&&daysUntil>=0&&daysUntil<=7){
+    const daysUntil=(Date.UTC(year,11,25)-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/86400000;
+    if(which==='falling'&&daysUntil===0){
+      selected.status='Christmas Day';
+      selected.heading='Christmas Day snowfall: check current local reports';
+      selected.detail='Check the current local National Weather Service forecast and observed snowfall reports. Snow falling today is different from snow already on the ground. A forecast is not a measurement.';
+    } else if(which==='falling'&&daysUntil>0&&daysUntil<=6){
       selected.status='Check current NWS forecast';
       selected.heading='Christmas Day snowfall: a local forecast can now help';
       selected.detail='Christmas is inside the short-range forecast window. Enter your location, review the dated National Weather Service forecast for snowfall versus rain, and keep checking as conditions change. A forecast is not an observed snowfall report.';
-    } else if(which==='falling'&&daysUntil<0){
-      selected.status='Christmas '+year+' has passed';
-      selected.heading='Review observed Christmas Day snowfall';
-      selected.detail='Christmas '+year+' is over. Use local observed weather reports to determine whether snow fell on December 25; historical White Christmas ground-cover odds do not establish observed snowfall.';
     }
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.snowQuestion===which));
     fields.status.textContent=selected.status;
@@ -136,7 +136,13 @@
     fields.detail.textContent=selected.detail;
     fields.evidence.textContent=selected.evidence;
   }
-  for(const b of buttons)b.addEventListener('click',()=>choose(b.dataset.snowQuestion));
+  let current=buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.snowQuestion||'falling';
+  for(const b of buttons)b.addEventListener('click',()=>{current=b.dataset.snowQuestion;choose(current);});
+  // Apply the date-dependent answer before any visitor interaction and on tab resume.
+  choose(current);
+  window.addEventListener('pageshow',()=>choose(current));
+  window.addEventListener('focus',()=>choose(current));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)choose(current);});
 })();
 </script>
 </body></html>

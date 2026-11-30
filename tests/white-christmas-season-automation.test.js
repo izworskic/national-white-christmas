@@ -73,5 +73,29 @@ test("seasonal browser script and forecast control do not have static year targe
  assert.doesNotMatch(season,/year\s*=\s*2026/);
  assert.match(season,/getUTCFullYear\(\)/);
  assert.doesNotMatch(forecast,/new Date\('2026-12-25T12:00:00Z'\)/);
- assert.match(forecast,/Date\.UTC\(year,11,25,12\)/);
+ assert.match(forecast,/Date\.UTC\(year,11,25\)/);
+});
+
+// Execute the actual inline browser controller with a controlled date and minimal DOM.
+const vm=require('node:vm');
+test('forecast answer initializes at each season boundary and follows selection on resume',()=>{
+ const html=get('public/national-tools/white-christmas/forecast/index.html');
+ const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('const messages=')&&x.includes('data-snow-question'));
+ assert.ok(script,'forecast question controller');
+ let now=Date.parse('2026-12-18T23:59:59Z');
+ const fields=Object.fromEntries(['wc-question-status','wc-question-answer-heading','wc-question-answer-detail','wc-question-evidence'].map(id=>[id,{textContent:''}]));
+ const events={};
+ function button(which,pressed){const attrs={'aria-pressed':String(pressed)},handlers={};return {dataset:{snowQuestion:which},getAttribute:k=>attrs[k],setAttribute:(k,v)=>{attrs[k]=v;},addEventListener:(k,f)=>{handlers[k]=f;},click:()=>handlers.click()};}
+ const buttons=[button('falling',true),button('cover',false)];
+ const document={querySelectorAll:()=>buttons,getElementById:id=>fields[id],hidden:false,addEventListener:(k,f)=>{events[k]=f;}};
+ const window={addEventListener:(k,f)=>{events[k]=f;}};
+ class FixedDate extends Date {static now(){return now;}}
+ vm.runInNewContext(script,{document,window,Date:FixedDate});
+ const status=()=>fields['wc-question-status'].textContent;
+ assert.equal(status(),'Not forecastable yet');
+ now=Date.parse('2026-12-19T00:00:00Z');events.focus();assert.equal(status(),'Check current NWS forecast');
+ buttons[1].click();assert.equal(status(),'Historical baseline available');
+ now=Date.parse('2026-12-25T23:59:59Z');events.pageshow();assert.equal(status(),'Historical baseline available');
+ buttons[0].click();assert.equal(status(),'Christmas Day');
+ now=Date.parse('2026-12-26T00:00:00Z');events.visibilitychange();assert.equal(status(),'Not forecastable yet');
 });
