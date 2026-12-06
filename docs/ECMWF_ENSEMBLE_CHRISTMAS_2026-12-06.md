@@ -4,7 +4,7 @@
 Christmas snow searches peak in mid-December, but the estimate only added a real weather forecast 8 days out (NWS, from Dec 17). ECMWF's free 15-day ensemble reaches Christmas morning from the 12z run on December 10.
 
 ## What it adds
-- `.github/workflows/ecmwf-christmas-forecast.yml`: runs at 08:35 and 20:35 UTC on December 1-25 (and by hand). It reads only the snow fields it needs from the newest 00z/12z ENS run that reaches 12 UTC on December 25, using byte-range downloads from the AWS mirror (Google and ECMWF as fallbacks). About 22 MB in, a few seconds of work, $0 on a public repo. Before the 12z run on Dec 10 it finds nothing in range and exits green without publishing.
+- `.github/workflows/ecmwf-christmas-forecast.yml`: runs at 08:50 and 20:50 UTC on December 1-25 (and by hand). It reads only the snow fields it needs from the newest 00z/12z ENS run that reaches 12 UTC on December 25, using byte-range downloads from the AWS mirror (Google and ECMWF as fallbacks). About 22 MB in, a few seconds of work, $0 on a public repo. Before the 12z run on Dec 10 it finds nothing in range and exits green without publishing.
 - It publishes one gzipped file (about 30 KB) as the asset `christmas-snow-ensemble.json.gz` on the prerelease `ecmwf-christmas-forecast`. Publishing to a release, not a commit to main, means **no Vercel build** and no push to main.
 - `lib/ecmwf-christmas-ensemble.js`: the existing estimate function reads that file (once per warm instance every 20 minutes) inside 16 days of Christmas and answers the nearest land grid point. **No new Vercel function.** Outside those 16 days it doesn't fetch anything.
 - Estimator page: a "15-day ensemble" signal card and a "15-day ensemble forecast" detail panel with the ECMWF credit and license link.
