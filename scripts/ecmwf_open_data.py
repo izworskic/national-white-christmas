@@ -139,6 +139,42 @@ def select(rows: list[dict], param: str, numbers=None, ens_type: str = "pf") -> 
     return sorted(picked, key=lambda r: int(r.get("number") or 0))
 
 
+def fetch_ens_messages(run: dt.datetime, step_hours: int, wanted, mirrors=None):
+    """Download the GRIB messages for `wanted` [(param, member numbers)] from the first mirror that works.
+
+    Returns (mirror name, {param: [message bytes in member order]}). Raises NotPublished when
+    no mirror has the step yet; tries the next mirror when one is throttled or incomplete.
+    """
+    mirrors = mirrors or preferred_mirrors()
+    missing = 0
+    errors = []
+    for name, base in mirrors:
+        try:
+            mirror, grib_url, rows = fetch_ens_index(run, step_hours, mirrors=((name, base),))
+            picked = {}
+            for param, numbers in wanted:
+                found = select(rows, param, numbers)
+                if numbers is not None and len(found) != len(list(numbers)):
+                    raise RuntimeError(f"{param}: {len(found)} of {len(list(numbers))} members in the index")
+                picked[param] = found
+            flat = [row for param, _ in wanted for row in picked[param]]
+            messages = download_messages(grib_url, flat)
+        except NotPublished:
+            missing += 1
+            continue
+        except Exception as err:  # throttled, cut off or incomplete: try the next mirror
+            errors.append(f"{name}: {err}")
+            continue
+        out, i = {}, 0
+        for param, _ in wanted:
+            out[param] = messages[i:i + len(picked[param])]
+            i += len(picked[param])
+        return mirror, out
+    if missing == len(mirrors):
+        raise NotPublished(f"{run:%Y-%m-%d %H}z +{step_hours}h is not published yet")
+    raise RuntimeError("; ".join(errors) or "no mirror returned the fields")
+
+
 def download_messages(grib_url: str, rows: list[dict], workers: int = 6) -> list[bytes]:
     def one(row):
         start = int(row["_offset"])

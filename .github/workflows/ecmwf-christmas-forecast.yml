@@ -6,8 +6,9 @@ name: ECMWF Christmas snow ensemble
 # Publishing to a release, not a commit, means no Vercel build and no push to main.
 on:
   schedule:
-    # 00z ENS lands on the mirrors around 07:40 UTC and 12z around 19:40 UTC.
-    - cron: "35 8,20 1-25 12 *"
+    # The 15-day step of the 00z run lands on AWS around 07:45 UTC (Google ~08:30);
+    # the 12z run about 12 hours later.
+    - cron: "50 8,20 1-25 12 *"
   workflow_dispatch:
 
 permissions:

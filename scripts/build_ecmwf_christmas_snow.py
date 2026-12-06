@@ -107,14 +107,8 @@ def grid_stats(sd_members, rsn_members, land_mask):
 def build(run: dt.datetime, step: int, target: dt.datetime, now: dt.datetime) -> dict:
     import numpy as np  # noqa: PLC0415
 
-    mirror, grib_url, rows = eod.fetch_ens_index(run, step)
-    sd_rows = eod.select(rows, "sd", MEMBERS)
-    rsn_rows = eod.select(rows, "rsn", MEMBERS)
-    lsm_rows = eod.select(rows, "lsm", [1])
-    if len(sd_rows) != len(MEMBERS) or len(rsn_rows) != len(MEMBERS) or not lsm_rows:
-        raise RuntimeError(f"incomplete ensemble in index: sd={len(sd_rows)} rsn={len(rsn_rows)} lsm={len(lsm_rows)}")
-    messages = eod.download_messages(grib_url, sd_rows + rsn_rows + lsm_rows)
-    decoded = [eod.decode(m) for m in messages]
+    mirror, fields = eod.fetch_ens_messages(run, step, [("sd", MEMBERS), ("rsn", MEMBERS), ("lsm", [1])])
+    decoded = [eod.decode(m) for m in fields["sd"] + fields["rsn"] + fields["lsm"]]
     lats, lons = decoded[0][1], decoded[0][2]
     for _, la, lo in decoded[1:]:
         if la.shape != lats.shape or lo.shape != lons.shape or not (np.allclose(la, lats) and np.allclose(lo, lons)):

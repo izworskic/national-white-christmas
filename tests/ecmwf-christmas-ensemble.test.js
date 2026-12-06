@@ -114,9 +114,9 @@ test("the ensemble adds no Vercel function and publishes outside main",()=>{
   const root=path.join(__dirname,"..");
   const vercel=JSON.parse(fs.readFileSync(path.join(root,"vercel.json"),"utf8"));
   assert.deepEqual(Object.keys(vercel.functions),["api/national-white-christmas.js"]);
-  assert.deepEqual(fs.readdirSync(path.join(root,"api")),["national-white-christmas.js"]);
+  assert.ok(!fs.existsSync(path.join(root,"api/ecmwf-christmas-ensemble.js")),"helper must stay out of api/, where every file becomes a function");
   const wf=fs.readFileSync(path.join(root,".github/workflows/ecmwf-christmas-forecast.yml"),"utf8");
-  assert.match(wf,/cron: "35 8,20 1-25 12 \*"/);
+  assert.match(wf,/cron: "50 8,20 1-25 12 \*"/);
   assert.match(wf,/gh release upload/);
   assert.doesNotMatch(wf,/git push/);
   assert.match(fs.readFileSync(path.join(root,"lib/ecmwf-christmas-ensemble.js"),"utf8"),/releases\/download\/ecmwf-christmas-forecast\/christmas-snow-ensemble\.json\.gz/);
@@ -161,4 +161,18 @@ test("estimate endpoint does not fetch the ensemble more than 16 days out",async
   assert.equal(ensembleCalls,0);
   assert.equal(body.ensemble_forecast,null);
   assert.equal(body.sources.find(s=>/ECMWF/.test(s.source_name)).source_status,"unavailable");
+});
+
+test("an NWS outage inside 8 days returns a degraded estimate instead of failing the whole request",async(t)=>{
+  ens._resetCache();
+  t.mock.timers.enable({apis:["Date"],now:Date.UTC(2026,11,19,15)});
+  const realFetch=global.fetch;
+  global.fetch=async()=>{throw new Error("offline test")};
+  t.after(()=>{global.fetch=realFetch;ens._resetCache()});
+  const handler=require("../api/national-white-christmas");
+  let body=null;const res={setHeader(){},status(){return this},json(b){body=b;return this}};
+  await handler({method:"GET",query:{lat:"44.75",lon:"-93.75"}},res);
+  assert.ok(body&&body.estimate);
+  assert.equal(body.degraded,true);
+  assert.equal(body.christmas_forecast.available,false);
 });

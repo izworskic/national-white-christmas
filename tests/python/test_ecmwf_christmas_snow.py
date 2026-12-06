@@ -62,6 +62,41 @@ class RunSelectionTests(unittest.TestCase):
         self.assertEqual([r["number"] for r in picked], ["1", "2"])
 
 
+class MirrorFallbackTests(unittest.TestCase):
+    def test_throttled_mirror_falls_through_and_all_missing_is_not_published(self):
+        import urllib.error
+        run = dt.datetime(2026, 12, 10, 12, tzinfo=UTC)
+        index = "\n".join(
+            '{"type": "pf", "levtype": "sfc", "number": "%d", "param": "sd", "_offset": %d, "_length": 8}' % (n, n * 8)
+            for n in (1, 2))
+        calls = []
+
+        def fake_get(url, headers=None, **_):
+            calls.append(url)
+            if url.startswith("https://a.test"):
+                raise urllib.error.HTTPError(url, 503, "SlowDown", None, None)
+            if url.endswith(".index"):
+                return index.encode()
+            return b"GRIB" + b"x" * 4
+
+        original = eod._get
+        eod._get = fake_get
+        try:
+            mirror, fields = eod.fetch_ens_messages(run, 360, [("sd", [1, 2])],
+                                                    mirrors=(("a", "https://a.test"), ("b", "https://b.test")))
+            self.assertEqual(mirror, "b")
+            self.assertEqual(len(fields["sd"]), 2)
+
+            def missing(url, headers=None, **_):
+                raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+            eod._get = missing
+            with self.assertRaises(eod.NotPublished):
+                eod.fetch_ens_messages(run, 360, [("sd", [1, 2])],
+                                       mirrors=(("a", "https://a.test"), ("b", "https://b.test")))
+        finally:
+            eod._get = original
+
+
 class EncodingTests(unittest.TestCase):
     def test_round_trip_null_and_cap(self):
         values = [0, 1, 50, None, 89, 200, -3]
