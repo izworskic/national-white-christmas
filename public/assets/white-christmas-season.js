@@ -14,7 +14,7 @@
     copy="Broad temperature patterns and the first durable snowpack now add context, but Christmas Day is still outside a dependable short-range forecast.";
   }else if(now<dec19){
     label="Snowpack watch";
-    copy="Actual snow on the ground now matters much more. Watch whether cold preserves the pack or rain and warmth cut into it.";
+    copy="The first 15-day forecasts now reach Christmas, and actual snow on the ground matters much more. Watch whether cold preserves the pack or rain and warmth cut into it.";
   }else if(now<dec25){
     label="Forecast window";
     copy="Christmas is close enough for the short-range forecast to drive the answer. Snowfall, rain, highs, lows and existing snow depth matter most now.";
