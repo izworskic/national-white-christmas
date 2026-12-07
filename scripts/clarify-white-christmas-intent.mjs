@@ -13,19 +13,20 @@ function replaceRequired(html, before, after, label) {
 }
 
 let hub = await readFile(hubPath, 'utf8');
+hub = hub.replaceAll("White Christmas Calculator 2026: Local Snow Odds","Christmas 2026 Snow Odds: White Christmas Calculator").replaceAll("White Christmas calculator for 2026: enter a U.S. city or ZIP to see local snow odds from 1991-2020 history, current snowpack and weather signals.","Will you have a white Christmas in 2026? Check your city or ZIP for snow-on-the-ground odds using climate history, current snowpack and weather signals.").replaceAll('content="White Christmas Calculator 2026"','content="Christmas 2026 Snow Odds: White Christmas Calculator"').replaceAll('"dateModified":"2026-10-01"','"dateModified":"2026-12-06"');
 hub = replaceRequired(
   hub,
   '<title>Will I Have a White Christmas? | Chris Izworski</title>',
-  '<title>White Christmas Calculator 2026: Local Snow Odds</title>',
+  '<title>Christmas 2026 Snow Odds: White Christmas Calculator</title>',
   'hub title',
 );
 hub = replaceRequired(
   hub,
   '<meta name="description" content="Check your White Christmas odds using 1991-2020 snow-depth history, NOAA climate outlooks, current snowpack and the NWS forecast as Christmas nears.">',
-  '<meta name="description" content="White Christmas calculator for 2026: enter a U.S. city or ZIP to see local snow odds from 1991-2020 history, current snowpack and weather signals.">',
+  '<meta name="description" content="Will you have a white Christmas in 2026? Check your city or ZIP for snow-on-the-ground odds using climate history, current snowpack and weather signals.">',
   'hub description',
 );
-hub = replaceRequired(hub, 'content="Will I Have a White Christmas?"', 'content="White Christmas Calculator 2026"', 'hub social title');
+hub = replaceRequired(hub, 'content="Will I Have a White Christmas?"', 'content="Christmas 2026 Snow Odds: White Christmas Calculator"', 'hub social title');
 hub = replaceRequired(
   hub,
   'content="See the evolving chance of at least 1 inch of snow on the ground on December 25 for your location."',
@@ -39,7 +40,7 @@ hub = replaceRequired(
   'hub social description',
 );
 hub = replaceRequired(hub, '"name":"Will I Have a White Christmas?"', '"name":"White Christmas Calculator 2026"', 'hub schema name');
-hub = replaceRequired(hub, '"dateModified":"2026-09-03"', '"dateModified":"2026-10-01"', 'hub modified date');
+hub = replaceRequired(hub, '"dateModified":"2026-09-03"', '"dateModified":"2026-12-06"', 'hub modified date');
 hub = replaceRequired(hub, '<h1>Will you have a White Christmas?</h1>', '<h1>White Christmas Calculator 2026</h1>', 'hub h1');
 hub = replaceRequired(
   hub,

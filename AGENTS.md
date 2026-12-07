@@ -23,8 +23,10 @@ If any step is red or unknown, do not publish the sitemap URL.
 
 This repository owns its source, data, deployment and release decisions. The central site does not automatically inject its agent instructions into this repository.
 
-For a new visitor-facing tool, a major interactive feature, or a substantial redesign, first read this repository's instructions and tests, then review the latest compatible released 1.2.x Experience OS package (`EXPERIENCE_OS_V1`):
+For a new visitor-facing tool, a major interactive feature, or a substantial redesign, first read this repository's instructions and tests, then resolve the active released central Experience OS manifest (`EXPERIENCE_OS_V1`, currently 2.0.0) and its `docs/EXPERIENCE_OS_2.md` governing specification:
 https://github.com/izworskic/chrisizworski-com/tree/main/design-systems/experience-os-v1
+
+For substantial changes, require three credible concepts, rendered evidence, independent EVS >=90 and each dimension >=85, all applicable vetoes, and separate engineering acceptance. Historical 1.2.1 is not a competing creative score. No blanket migration or self-approval. Narrow metadata changes retain proportionate existing gates.
 
 Also review the Experience Investment skill for purpose-built design alternatives and proof:
 https://github.com/izworskic/chrisizworski-com/tree/main/.agents/skills/experience-investment
