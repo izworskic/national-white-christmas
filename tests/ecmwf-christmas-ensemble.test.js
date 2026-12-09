@@ -176,3 +176,42 @@ test("an NWS outage inside 8 days returns a degraded estimate instead of failing
   assert.equal(body.degraded,true);
   assert.equal(body.christmas_forecast.available,false);
 });
+
+test("ECMWF ensemble lookup picks the nearest land point in miles, not the first ring with land",()=>{
+  // 3 x 5 grid; only a one-cell diagonal (40 white) and a two-cell east point (20 white) are land.
+  const cells=Array(15).fill(null);cells[1]=40;cells[9]=20;
+  const z=cells.map(v=>v==null?null:0);
+  const p=ens.parsePayload(gz(payload({grids:[{name:"rings",north:45,south:44.5,west:-94,east:-93,dlat:.25,dlon:.25,nlat:3,nlon:5,white:enc(cells),p10:enc(z),p50:enc(z),p90:enc(z)}]})));
+  const f=ens.pointForecast(p,44.75,-93.38,target,new Date(Date.UTC(2026,11,11)));
+  assert.equal(f.available,true);
+  assert.equal(f.white_members,20);
+  assert.deepEqual([f.grid_point.latitude,f.grid_point.longitude],[44.75,-93]);
+});
+
+test("ECMWF ensemble refuses a run dated in the future but tolerates a little clock skew",()=>{
+  const p=ens.parsePayload(gz(payload()));
+  const f=ens.pointForecast(p,44.75,-93.75,target,new Date(runAt.getTime()-2*3600000));
+  assert.equal(f.available,false);
+  assert.equal(f.reason,"future_run");
+  assert.equal(ens.pointForecast(p,44.75,-93.75,target,new Date(runAt.getTime()-10*60000)).available,true);
+});
+
+test("the publish check judges the file against the real clock",()=>{
+  const {spawnSync}=require("node:child_process");
+  const os=require("node:os");
+  // 1-degree all-land grid over the five sample cities.
+  const nlat=30,nlon=80,n=nlat*nlon,cells=Array(n).fill(25),z=Array(n).fill(0);
+  const file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),"wc-check-")),"ens.json.gz");
+  fs.writeFileSync(file,gz(payload({grids:[{name:"us",north:62,south:33,west:-150,east:-71,dlat:1,dlon:1,nlat,nlon,white:enc(cells),p10:enc(z),p50:enc(z),p90:enc(z)}]})));
+  const run=now=>spawnSync(process.execPath,[path.join(__dirname,"../scripts/check-ecmwf-christmas-file.cjs"),file],{env:{...process.env,WC_ECMWF_CHECK_NOW:now.toISOString()},encoding:"utf8"});
+  assert.equal(run(new Date(runAt.getTime()+3600000)).status,0);
+  const future=run(new Date(runAt.getTime()-2*3600000));
+  assert.notEqual(future.status,0);assert.match(future.stderr,/future_run/);
+  const stale=run(new Date(runAt.getTime()+43*3600000));
+  assert.notEqual(stale.status,0);assert.match(stale.stderr,/stale_run/);
+});
+
+test("the forecast build step fails the job when the builder crashes",()=>{
+  const wf=fs.readFileSync(path.join(__dirname,"../.github/workflows/ecmwf-christmas-forecast.yml"),"utf8");
+  assert.match(wf,/id: build\n(?:.*\n)*?\s+shell: bash\n/);
+});
