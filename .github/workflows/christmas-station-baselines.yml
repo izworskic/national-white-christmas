@@ -1,0 +1,43 @@
+name: Christmas station history
+
+# Builds data/christmas-station-baselines.json: every U.S. station's 1991-2020 Christmas
+# snow-depth history from RCC-ACIS, read by the estimate function instead of a live search.
+# The record is fixed, so this runs by hand (and once on the branch that introduced it).
+# It commits one data file; that push is the only Vercel build it causes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [agents/christmas-station-baselines]
+    paths: [scripts/build-christmas-station-baselines.cjs, .github/workflows/christmas-station-baselines.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: christmas-station-baselines
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Build the station history file
+        run: node scripts/build-christmas-station-baselines.cjs
+      - name: Check it
+        run: node --test tests/christmas-station-baselines.test.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/christmas-station-baselines.json && git ls-files --error-unmatch data/christmas-station-baselines.json >/dev/null 2>&1; then
+            echo "No change."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/christmas-station-baselines.json
+          git commit -m "Christmas station history: rebuild from RCC-ACIS"
+          git push
