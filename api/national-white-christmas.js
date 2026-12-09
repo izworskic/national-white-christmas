@@ -185,7 +185,46 @@ async function queryAcisRadius(lat,lon,radius,timeout=7500){
   }catch(_metaErr){/* fall back to bbox MultiStnData */}
   return postAcis(ACIS_MULTI,{bbox:box,sdate:"1991-12-25",edate:"2025-12-25",meta:["name","state","sids","ll","elev","uid"],elems:[{name:"snwd",interval:[1,0,0],duration:1}]},timeout);
 }
+// Stored 1991-2020 Christmas snow-depth history for U.S. stations, built from RCC-ACIS by
+// scripts/build-christmas-station-baselines.cjs. The record never changes, so reading it from disk
+// removes the live search's timeouts and partial answers. Same radii, selection and blend as the
+// live path; live ACIS remains the fallback when no stored station qualifies.
+let storedStations;
+function loadStoredStations(){
+  if(storedStations!==undefined)return storedStations;
+  try{
+    const file=require("../data/christmas-station-baselines.json");
+    storedStations=Array.isArray(file&&file.stations)?file.stations:[];
+  }catch(_err){storedStations=[];}
+  return storedStations;
+}
+function storedCandidate(row,lat,lon,radius){
+  const [sid,name,state,latitude,longitude,elev,probability,valid,white,recentProbability,recentValid,recentWhite]=row;
+  if(Math.abs(latitude-lat)>radius/60)return null;
+  const distance=miles(lat,lon,latitude,longitude);
+  if(!Number.isFinite(distance)||distance>radius)return null;
+  const candidate={station:{name,state,latitude,longitude,elevation_ft:elev,sid,distance_miles:Math.round(distance*10)/10},history:{probability,valid_years:valid,white_years:white,coverage_ratio:Math.round(valid/30*1000)/1000,recent_probability:recentProbability,recent_valid_years:recentValid,recent_white_years:recentWhite,definition:"At least 1 inch of snow depth on December 25",normal_period:"1991-2020"}};
+  candidate.quality_score=stationQuality(candidate);
+  return candidate;
+}
+function storedClimatology(lat,lon,stations=loadStoredStations()){
+  if(!stations.length)return null;
+  const all=stations.map(row=>storedCandidate(row,lat,lon,HISTORY_RADIUS_MILES)).filter(Boolean);
+  if(!all.length)return null;
+  for(const radius of HISTORY_SEARCH_RADII_MILES){
+    const within=all.filter(c=>c.station.distance_miles<=radius);
+    const strong=within.filter(c=>c.history.valid_years>=HISTORY_SINGLE_STRONG_YEARS).sort((a,b)=>b.quality_score-a.quality_score||a.station.distance_miles-b.station.distance_miles)[0]||null;
+    if(strong){const result={...strong,baseline_type:"single_station",search_radius_miles:radius,candidate_count:within.length,cache_status:"stored"};result.confidence=historicalConfidence(result);return result;}
+  }
+  const single=chooseSingleStation(all);
+  if(single){const result={...single,baseline_type:"single_station",search_radius_miles:HISTORY_RADIUS_MILES,candidate_count:all.length,cache_status:"stored"};result.confidence=historicalConfidence(result);return result;}
+  const blend=weightedBlend(all);
+  if(blend){const result={...blend,search_radius_miles:HISTORY_RADIUS_MILES,candidate_count:all.length,cache_status:"stored"};result.confidence=historicalConfidence(result);return result;}
+  return null;
+}
 async function historicalClimatology(lat,lon){
+  const stored=storedClimatology(lat,lon);
+  if(stored)return stored;
   let lastError=null;
   const allCandidates=new Map();
   let searchedRadius=0;
@@ -289,4 +328,4 @@ module.exports=async function handler(req,res){
   return res.status(200).json({retrieved_at:now.toISOString(),target_date:target.toISOString().slice(0,10),location:{latitude:lat,longitude:lon,stateCode:/^[A-Z]{2}$/.test(state)?state:null},degraded:Boolean(degraded),definition:"At least 1 inch of snow on the ground on December 25.",estimate:model,verdict:resultVerdict,climatology,confidence_basis:{historical:historyConfidence,reason_code:reason.code,reason_message:reason.message,search_radii_miles:HISTORY_SEARCH_RADII_MILES},cpc,current_snowpack:{basis:pack,nohrsc,snotel,weighted:d<=45},christmas_forecast:forecast,ensemble_forecast:ensemble,imagery:{historical_probability_map:"https://www.arcgis.com/apps/mapviewer/index.html?webmap=f0ad5d4bb3fa4176ad2134cafbbf8cfd",current_snow_analysis:"https://www.nohrsc.noaa.gov/nsa/?region=National&units=e&var=snowdepth"},sources,limitations:["The displayed percentage is a ChrisIzworski.com blended estimate, not an official NOAA probability forecast for this year's Christmas. The adjustments and evidence-confidence categories are not calibrated forecast probabilities.","Historical climatology searches outward in stages and prefers a strong nearby single-station record; when needed, it can use a transparent weighted blend of nearby stations instead of declaring the location unavailable.","A single-station baseline may use 20-24 valid normal-period years at moderate confidence; regional blending may use stations with at least 15 valid years and reports lower confidence when records disagree.","NOAA's historical White Christmas definition is at least 1 inch of snow depth on December 25.","From about December 10, the ECMWF 15-day ensemble (50 model runs on grid boxes about 15 miles across) counts toward the estimate, at 35% weight 15 days out rising to 60% about 6 days out. Grid boxes smooth out hills, valleys and lake-effect bands, and 10-15 day forecasts often change a lot. Contains modified ECMWF open data, CC BY 4.0.","CPC monthly or seasonal outlooks describe broad temperature and precipitation categories, not Christmas Day weather, so their influence is deliberately capped.","Current NOHRSC/SNOTEL snowpack begins influencing the estimate only inside 45 days and only within the Snowpack tool's 60-mile local decision boundary.","NWS short-range forecast becomes a major factor only when Christmas enters the normal forecast window.","No source can guarantee snow at a house, neighborhood or exact Christmas-morning observation time."]});
 };
 
-module.exports._test={ensembleWeight:ecmwf.ensembleWeight,annualSnowRows,bbox,chooseDecemberOutlook,christmasTarget,containsDecember,cpcPair,decemberPriority,historicalClimatology,historicalSummary,historicalConfidence,historyReason,HISTORY_RADIUS_MILES,HISTORY_SEARCH_RADII_MILES,identifyUrl,normalizeOutlookResult,nwsChristmasForecast,outlookAdjustment,probabilityModel,stationRows,stationQuality,chooseSingleStation,weightedBlend,verdict};
+module.exports._test={storedClimatology,ensembleWeight:ecmwf.ensembleWeight,annualSnowRows,bbox,chooseDecemberOutlook,christmasTarget,containsDecember,cpcPair,decemberPriority,historicalClimatology,historicalSummary,historicalConfidence,historyReason,HISTORY_RADIUS_MILES,HISTORY_SEARCH_RADII_MILES,identifyUrl,normalizeOutlookResult,nwsChristmasForecast,outlookAdjustment,probabilityModel,stationRows,stationQuality,chooseSingleStation,weightedBlend,verdict};
