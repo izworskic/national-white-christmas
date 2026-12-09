@@ -19,8 +19,9 @@ test("historical White Christmas summary uses the one-inch threshold and resilie
   const rows=[];
   for(let y=1991;y<=2020;y++)rows.push({year:y,value:y%2===0?1:0});
   for(let y=2021;y<=2025;y++)rows.push({year:y,value:2});
-  const s=T.historicalSummary(rows);
+  const s=T.historicalSummary(rows,undefined,2025);
   assert.equal(s.valid_years,30);
+  assert.equal(s.recent_window,"2016-2025");
   assert.equal(s.white_years,15);
   assert.equal(s.probability,50);
   assert.equal(s.definition,"At least 1 inch of snow depth on December 25");
@@ -28,6 +29,16 @@ test("historical White Christmas summary uses the one-inch threshold and resilie
   assert.equal(s.recent_white_years,8);
   assert.equal(s.recent_probability,80);
   assert.equal(T.historicalSummary(rows.slice(0,14)),null);
+});
+
+test("the recent history window moves to the Christmas just past on February 1",()=>{
+  assert.equal(T.historyEndYear(new Date("2026-12-09T12:00:00Z")),2025);
+  assert.equal(T.historyEndYear(new Date("2027-01-31T23:00:00Z")),2025);
+  assert.equal(T.historyEndYear(new Date("2027-02-01T00:00:00Z")),2026);
+  const rows=[];
+  for(let y=1991;y<=2026;y++)rows.push({year:y,value:1});
+  assert.equal(T.historicalSummary(rows,undefined,2026).recent_window,"2017-2026");
+  assert.equal(T.historicalSummary(rows,undefined,2025).recent_valid_years,10);
 });
 
 test("December outlook selection prefers monthly December then NDJ over broader seasonal bands",()=>{

@@ -2,13 +2,13 @@ name: Christmas station history
 
 # Builds data/christmas-station-baselines.json: every U.S. station's 1991-2020 Christmas
 # snow-depth history from RCC-ACIS, read by the estimate function instead of a live search.
-# The record is fixed, so this runs by hand (and once on the branch that introduced it).
-# It commits one data file; that push is the only Vercel build it causes.
+# The 1991-2020 baseline is fixed; the "recent 10 years" figure moves to the Christmas just past
+# on February 1, so this rebuilds every February 2. It commits only when the file changed, and
+# that one push is the only Vercel build it causes (about one a year).
 on:
+  schedule:
+    - cron: "30 10 2 2 *"
   workflow_dispatch:
-  push:
-    branches: [agents/christmas-station-baselines]
-    paths: [scripts/build-christmas-station-baselines.cjs, .github/workflows/christmas-station-baselines.yml]
 
 permissions:
   contents: write

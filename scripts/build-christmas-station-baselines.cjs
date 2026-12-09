@@ -4,12 +4,12 @@
 //
 // Why: on 2026-12-09 the live search returned no usable history for central Detroit on one
 // request and a single Windsor, Ontario station on the next, while Detroit Metro Airport has a
-// complete record. The record for 1991-2025 never changes, so it is fetched once here, state by
+// complete record. The 1991-2020 record never changes, so it is fetched once here, state by
 // state, with long timeouts, and the function reads it from disk. Live ACIS stays the fallback.
 //
 // The summaries use the function's own annualSnowRows and historicalSummary, so a station kept
 // here gets exactly the numbers the live path would compute from the same ACIS record.
-// Re-run after the annual rollover moves the recent window past 2025.
+// The workflow re-runs it every February 2, when the recent window moves to the Christmas just past.
 //
 // Usage: node scripts/build-christmas-station-baselines.cjs [out.json]
 const fs = require("node:fs");
@@ -19,10 +19,11 @@ const { _test: t } = require("../api/national-white-christmas.js");
 const OUT = process.argv[2] || path.join(__dirname, "..", "data", "christmas-station-baselines.json");
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR".split(" ");
 const UA = "ChrisIzworskiWhiteChristmas/1.1 (+https://chrisizworski.com/national-tools/white-christmas/)";
+const END_YEAR = t.historyEndYear();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function stateRecords(state) {
-  const body = { state, sdate: "1991-12-25", edate: "2025-12-25", meta: ["name", "state", "sids", "ll", "elev", "uid"], elems: [{ name: "snwd", interval: [1, 0, 0], duration: 1 }] };
+  const body = { state, sdate: "1991-12-25", edate: `${END_YEAR}-12-25`, meta: ["name", "state", "sids", "ll", "elev", "uid"], elems: [{ name: "snwd", interval: [1, 0, 0], duration: 1 }] };
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const res = await fetch("https://data.rcc-acis.org/MultiStnData", {
@@ -76,9 +77,10 @@ function sidFor(meta) {
   const out = {
     version: 1,
     generated_at: new Date().toISOString(),
-    source: "RCC-ACIS MultiStnData, daily snow depth (snwd) on December 25, 1991-2025, by state",
+    source: `RCC-ACIS MultiStnData, daily snow depth (snwd) on December 25, 1991-${END_YEAR}, by state`,
     normal_period: "1991-2020",
-    recent_window: "2016-2025",
+    end_year: END_YEAR,
+    recent_window: `${END_YEAR - 9}-${END_YEAR}`,
     min_valid_years: 15,
     fields: ["sid", "name", "state", "lat", "lon", "elev_ft", "probability", "valid_years", "white_years", "recent_probability", "recent_valid_years", "recent_white_years"],
     per_state: perState,
