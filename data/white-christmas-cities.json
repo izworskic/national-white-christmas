@@ -41,7 +41,9 @@
      "Erie, PA",
      "Another Lake Erie snow-belt city with its own band placement."
     ]
-   ]
+   ],
+   "lat": 42.892,
+   "lon": -78.859
   },
   {
    "slug": "syracuse-ny",
@@ -81,7 +83,9 @@
      "Utica, NY",
      "Interior elevation and cold can support durable snowpack."
     ]
-   ]
+   ],
+   "lat": 43.041,
+   "lon": -76.144
   },
   {
    "slug": "burlington-vt",
@@ -121,7 +125,9 @@
      "Lake Placid, NY",
      "Adirondack elevation and cold can preserve snow strongly."
     ]
-   ]
+   ],
+   "lat": 44.487,
+   "lon": -73.231
   },
   {
    "slug": "portland-me",
@@ -161,7 +167,9 @@
      "North Conway, NH",
      "Mountain-valley setting with more durable snow potential."
     ]
-   ]
+   ],
+   "lat": 43.647,
+   "lon": -70.168
   },
   {
    "slug": "boston-ma",
@@ -201,7 +209,9 @@
      "Pittsfield, MA",
      "Berkshire elevation improves snow retention."
     ]
-   ]
+   ],
+   "lat": 42.332,
+   "lon": -71.016
   },
   {
    "slug": "marquette-mi",
@@ -241,7 +251,9 @@
      "Houghton, MI",
      "Keweenaw snow climate and persistent cold."
     ]
-   ]
+   ],
+   "lat": 46.544,
+   "lon": -87.408
   },
   {
    "slug": "traverse-city-mi",
@@ -281,7 +293,9 @@
      "Petoskey, MI",
      "Another northern lake-influenced city with local snow belts."
     ]
-   ]
+   ],
+   "lat": 44.755,
+   "lon": -85.604
   },
   {
    "slug": "grand-rapids-mi",
@@ -321,7 +335,9 @@
      "Cadillac, MI",
      "Higher, colder interior terrain."
     ]
-   ]
+   ],
+   "lat": 42.962,
+   "lon": -85.656
   },
   {
    "slug": "chicago-il",
@@ -361,7 +377,9 @@
      "Milwaukee, WI",
      "Farther north with its own lake influence."
     ]
-   ]
+   ],
+   "lat": 41.837,
+   "lon": -87.685
   },
   {
    "slug": "minneapolis-mn",
@@ -401,7 +419,9 @@
      "Brainerd, MN",
      "Central-northern Minnesota snow climate."
     ]
-   ]
+   ],
+   "lat": 44.963,
+   "lon": -93.268
   },
   {
    "slug": "duluth-mn",
@@ -441,7 +461,9 @@
      "Grand Marais, MN",
      "Farther north on the Lake Superior shore."
     ]
-   ]
+   ],
+   "lat": 46.776,
+   "lon": -92.139
   },
   {
    "slug": "fargo-nd",
@@ -481,7 +503,9 @@
      "Bismarck, ND",
      "Northern Plains alternative with different storm exposure."
     ]
-   ]
+   ],
+   "lat": 46.865,
+   "lon": -96.83
   },
   {
    "slug": "denver-co",
@@ -521,7 +545,9 @@
      "Breckenridge, CO",
      "High-country snow climate far more reliable than the metro."
     ]
-   ]
+   ],
+   "lat": 39.762,
+   "lon": -104.876
   },
   {
    "slug": "bozeman-mt",
@@ -561,7 +587,9 @@
      "Livingston, MT",
      "Nearby valley with different wind exposure."
     ]
-   ]
+   ],
+   "lat": 45.683,
+   "lon": -111.057
   },
   {
    "slug": "salt-lake-city-ut",
@@ -601,7 +629,9 @@
      "Heber City, UT",
      "Elevated basin with colder winter conditions."
     ]
-   ]
+   ],
+   "lat": 40.777,
+   "lon": -111.931
   },
   {
    "slug": "spokane-wa",
@@ -641,7 +671,9 @@
      "Leavenworth, WA",
      "Cascade east-slope mountain-valley setting."
     ]
-   ]
+   ],
+   "lat": 47.667,
+   "lon": -117.433
   },
   {
    "slug": "bend-or",
@@ -681,7 +713,9 @@
      "Government Camp, OR",
      "High Cascade community with much stronger snow persistence."
     ]
-   ]
+   ],
+   "lat": 44.056,
+   "lon": -121.308
   },
   {
    "slug": "south-lake-tahoe-ca",
@@ -721,7 +755,9 @@
      "Kirkwood, CA",
      "Higher Sierra location with deeper snow potential."
     ]
-   ]
+   ],
+   "lat": 38.929,
+   "lon": -119.981
   },
   {
    "slug": "flagstaff-az",
@@ -761,7 +797,9 @@
      "Show Low, AZ",
      "Another elevated Arizona winter climate."
     ]
-   ]
+   ],
+   "lat": 35.187,
+   "lon": -111.619
   },
   {
    "slug": "santa-fe-nm",
@@ -801,7 +839,9 @@
      "Santa Fe Ski Basin, NM",
      "Much higher mountain snow environment."
     ]
-   ]
+   ],
+   "lat": 35.662,
+   "lon": -105.982
   },
   {
    "slug": "pittsburgh-pa",
@@ -841,7 +881,9 @@
      "Erie, PA",
      "Lake Erie influence can produce much more snow."
     ]
-   ]
+   ],
+   "lat": 40.44,
+   "lon": -79.976
   },
   {
    "slug": "asheville-nc",
@@ -881,7 +923,9 @@
      "Roanoke, VA",
      "Appalachian valley farther north."
     ]
-   ]
+   ],
+   "lat": 35.571,
+   "lon": -82.554
   },
   {
    "slug": "anchorage-ak",
@@ -921,7 +965,9 @@
      "Girdwood, AK",
      "Mountain/coastal location with heavy snow potential."
     ]
-   ]
+   ],
+   "lat": 61.148,
+   "lon": -149.188
   },
   {
    "slug": "fairbanks-ak",
@@ -961,7 +1007,9 @@
      "Denali Park, AK",
      "Higher, snowier mountain environment."
     ]
-   ]
+   ],
+   "lat": 64.835,
+   "lon": -147.653
   },
   {
    "slug": "amarillo-tx",
@@ -1001,7 +1049,9 @@
      "Tucumcari, NM",
      "High Plains alternative west of Amarillo."
     ]
-   ]
+   ],
+   "lat": 35.198,
+   "lon": -101.832
   },
   {
    "slug": "oklahoma-city-ok",
@@ -1041,7 +1091,9 @@
      "Amarillo, TX",
      "Higher elevation and stronger cold exposure."
     ]
-   ]
+   ],
+   "lat": 35.468,
+   "lon": -97.514
   },
   {
    "slug": "boise-id",
@@ -1081,7 +1133,9 @@
      "Sun Valley, ID",
      "High-elevation resort community."
     ]
-   ]
+   ],
+   "lat": 43.617,
+   "lon": -116.201
   },
   {
    "slug": "reno-nv",
@@ -1121,7 +1175,9 @@
      "Incline Village, NV",
      "Higher Tahoe Basin location."
     ]
-   ]
+   ],
+   "lat": 39.549,
+   "lon": -119.848
   },
   {
    "slug": "rochester-ny",
@@ -1161,7 +1217,9 @@
      "Bristol Mountain, NY",
      "Higher terrain south of Rochester can hold snow more reliably."
     ]
-   ]
+   ],
+   "lat": 43.169,
+   "lon": -77.616
   },
   {
    "slug": "erie-pa",
@@ -1201,7 +1259,9 @@
      "Cleveland, OH",
      "Farther west on Lake Erie with a different snow-belt geometry."
     ]
-   ]
+   ],
+   "lat": 42.117,
+   "lon": -80.073
   },
   {
    "slug": "cleveland-oh",
@@ -1241,7 +1301,9 @@
      "Youngstown, OH",
      "Farther inland and less directly lake-moderated."
     ]
-   ]
+   ],
+   "lat": 41.479,
+   "lon": -81.68
   },
   {
    "slug": "milwaukee-wi",
@@ -1281,7 +1343,9 @@
      "Chicago, IL",
      "Farther south with a more volatile Christmas snow climate."
     ]
-   ]
+   ],
+   "lat": 43.064,
+   "lon": -87.967
   },
   {
    "slug": "madison-wi",
@@ -1321,7 +1385,9 @@
      "Rockford, IL",
      "Farther south with somewhat higher thaw risk."
     ]
-   ]
+   ],
+   "lat": 43.081,
+   "lon": -89.391
   },
   {
    "slug": "green-bay-wi",
@@ -1361,7 +1427,9 @@
      "Marquette, MI",
      "Much farther north with stronger Lake Superior snow."
     ]
-   ]
+   ],
+   "lat": 44.521,
+   "lon": -87.986
   },
   {
    "slug": "albany-ny",
@@ -1401,7 +1469,9 @@
      "Syracuse, NY",
      "Farther west with Lake Ontario snow influence."
     ]
-   ]
+   ],
+   "lat": 42.666,
+   "lon": -73.799
   },
   {
    "slug": "worcester-ma",
@@ -1441,7 +1511,9 @@
      "Pittsfield, MA",
      "Higher Berkshire terrain can retain snow even better."
     ]
-   ]
+   ],
+   "lat": 42.271,
+   "lon": -71.808
   },
   {
    "slug": "bangor-me",
@@ -1481,7 +1553,9 @@
      "Bar Harbor, ME",
      "Coastal Maine is more exposed to marine warmth and mixing."
     ]
-   ]
+   ],
+   "lat": 44.832,
+   "lon": -68.791
   },
   {
    "slug": "concord-nh",
@@ -1521,7 +1595,9 @@
      "Burlington, VT",
      "Farther north with a colder overall December climate."
     ]
-   ]
+   ],
+   "lat": 43.231,
+   "lon": -71.56
   },
   {
    "slug": "lake-placid-ny",
@@ -1561,7 +1637,9 @@
      "Saranac Lake, NY",
      "Nearby Adirondack community with similarly cold winter conditions."
     ]
-   ]
+   ],
+   "lat": 44.284,
+   "lon": -73.985
   },
   {
    "slug": "bismarck-nd",
@@ -1601,7 +1679,9 @@
      "Rapid City, SD",
      "Farther south and influenced by Black Hills terrain."
     ]
-   ]
+   ],
+   "lat": 46.815,
+   "lon": -100.769
   },
   {
    "slug": "sioux-falls-sd",
@@ -1641,7 +1721,9 @@
      "Bismarck, ND",
      "Colder and drier central northern Plains climate."
     ]
-   ]
+   ],
+   "lat": 43.541,
+   "lon": -96.732
   },
   {
    "slug": "rapid-city-sd",
@@ -1681,7 +1763,9 @@
      "Bismarck, ND",
      "Colder Plains climate without Black Hills Chinook effects."
     ]
-   ]
+   ],
+   "lat": 44.07,
+   "lon": -103.22
   },
   {
    "slug": "st-cloud-mn",
@@ -1721,7 +1805,9 @@
      "Brainerd, MN",
      "Farther north in Minnesota lake country."
     ]
-   ]
+   ],
+   "lat": 45.534,
+   "lon": -94.172
   },
   {
    "slug": "missoula-mt",
@@ -1761,7 +1847,9 @@
      "Helena, MT",
      "Continental interior valley with different downslope exposure."
     ]
-   ]
+   ],
+   "lat": 46.875,
+   "lon": -114.022
   },
   {
    "slug": "billings-mt",
@@ -1801,7 +1889,9 @@
      "Bismarck, ND",
      "Farther east with fewer Chinook effects."
     ]
-   ]
+   ],
+   "lat": 45.789,
+   "lon": -108.554
   },
   {
    "slug": "jackson-wy",
@@ -1841,7 +1931,9 @@
      "Bozeman, MT",
      "Larger Montana valley with a somewhat milder snow regime."
     ]
-   ]
+   ],
+   "lat": 43.472,
+   "lon": -110.775
   },
   {
    "slug": "colorado-springs-co",
@@ -1881,7 +1973,9 @@
      "Breckenridge, CO",
      "High mountain setting with far more persistent winter snow."
     ]
-   ]
+   ],
+   "lat": 38.862,
+   "lon": -104.759
   },
   {
    "slug": "steamboat-springs-co",
@@ -1921,7 +2015,9 @@
      "Jackson, WY",
      "Another high western mountain valley with reliable winter snow."
     ]
-   ]
+   ],
+   "lat": 40.478,
+   "lon": -106.824
   },
   {
    "slug": "leavenworth-wa",
@@ -1961,7 +2057,9 @@
      "Spokane, WA",
      "More continental inland Northwest climate."
     ]
-   ]
+   ],
+   "lat": 47.595,
+   "lon": -120.663
   },
   {
    "slug": "mammoth-lakes-ca",
@@ -2001,7 +2099,9 @@
      "June Lake, CA",
      "Nearby high-elevation eastern Sierra community."
     ]
-   ]
+   ],
+   "lat": 37.627,
+   "lon": -118.99
   },
   {
    "slug": "new-york-ny",
@@ -2041,7 +2141,9 @@
      "Albany, NY",
      "Colder upstate setting that holds snow longer."
     ]
-   ]
+   ],
+   "lat": 40.662,
+   "lon": -73.939
   },
   {
    "slug": "philadelphia-pa",
@@ -2081,7 +2183,9 @@
      "Reading, PA",
      "Inland Berks County, usually a little colder than the city."
     ]
-   ]
+   ],
+   "lat": 40.008,
+   "lon": -75.134
   }
  ]
 }
