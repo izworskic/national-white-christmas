@@ -20,3 +20,11 @@ test("live block never sends place data to analytics",()=>{
   const gen=fs.readFileSync(path.join(root,"scripts/generate-white-christmas-city-pages.mjs"),"utf8");
   assert.doesNotMatch(gen,/gtag\(/);
 });
+test("calculator hub answers the national this-year question and links into city guides",()=>{
+  const hub=fs.readFileSync(path.join(root,"public/national-tools/white-christmas/index.html"),"utf8");
+  assert.match(hub,/<h2 id="wc-nat-live-title">What are the chances of a White Christmas this year\?<\/h2>/);
+  const cards=hub.match(/class="wc-card wc-nat-city" href="\/national-tools\/white-christmas\/cities\/[a-z-]+\/"/g)||[];
+  assert.equal(cards.length,12);
+  for(const c of cards){const slug=c.match(/cities\/([a-z-]+)\//)[1];assert.ok(fs.existsSync(path.join(root,"public/national-tools/white-christmas/cities",slug,"index.html")),slug);}
+  assert.match(hub,/Estimate unavailable/);
+});
