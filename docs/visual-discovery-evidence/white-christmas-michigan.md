@@ -9,7 +9,7 @@
 
 - Re-ran change-intake against the owning repository before implementation and again after the interrupted run.
 - Starting `main`: `74335c47cf0bffe019e77da38d55a771fe70954b`.
-- Recovered and reused branch `agents/visual-discovery-white-christmas-activation-20261211`; no existing PR at reconciliation.
+- Recovered and reused branch `agents/visual-discovery-white-christmas-activation-20261211`. Initial intake found no PR; the interrupted activation subsequently opened PR #45 on this branch, which was reconciled and reused rather than duplicated.
 - The local per-canonical manifest is `config/visual-discovery.json`; this page is owned and deployed by this repository.
 - No changes to the central repository, PR #2259, Isle Royale, PR #2205, other pages, API routes, route manifest, ads or sitemap.
 
@@ -55,9 +55,9 @@ The actual original JPEG was downloaded from the official NPS asset endpoint and
 - **Asset render commit:** `ef549802c856e50ca69f67289505c81290e22df0`.
 - **Temporary workflow:** removed in commit `096ed65dbe022894c063a1ddfa47eac146ec1e82`; no temporary renderer remains in the branch diff.
 - **Original:** 4608 × 3456 JPEG, 7,695,083 bytes, SHA-256 `e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c`.
-- **Source master:** centered 16:9 crop, 1600 × 900 WebP, 190,784 bytes, SHA-256 `21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117`.
-- **Social derivative:** 1200 × 630 JPEG, 143,305 bytes, SHA-256 `ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16`.
-- **Discover derivative:** 1200 × 675 JPEG, 153,028 bytes, SHA-256 `c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00`.
+- **Source master:** `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp`, centered 16:9 crop, 1600 × 900 WebP, 190,784 bytes, SHA-256 `21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117`.
+- **Social derivative:** `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg`, 1200 × 630 JPEG, 143,305 bytes, SHA-256 `ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16`.
+- **Discover derivative:** `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg`, 1200 × 675 JPEG, 153,028 bytes, SHA-256 `c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00`.
 - Both public derivatives are below 300 KiB. The original source is not committed.
 
 | Asset | Dimensions | Bytes | SHA-256 |
