@@ -26,16 +26,17 @@ jobs:
           ref: agents/visual-discovery-white-christmas-activation-20261211
           fetch-depth: 1
 
-      - name: Download and verify the exact NPS Commons original
+      - name: Download the official NPS original
         shell: bash
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 --retry-delay 1 --silent --show-error \
-            'https://upload.wikimedia.org/wikipedia/commons/1/18/Grand_Sable_Dunes_and_Beach_in_Winter_%2886b968b0-d89b-4300-ae16-7352f572db0d%29.JPG' \
+            'https://npgallery.nps.gov/GetAsset/b8c29a8e-c41f-4c33-acef-847344717bfa/original.jpg?' \
             --output "$RUNNER_TEMP/white-christmas-nps-original.jpg"
-          actual_sha1="$(sha1sum "$RUNNER_TEMP/white-christmas-nps-original.jpg" | cut -d' ' -f1)"
-          test "$actual_sha1" = 'e3e4030058614b4aa64b6cea5c2a02cb307a7bfd'
-          test "$(wc -c < "$RUNNER_TEMP/white-christmas-nps-original.jpg")" -eq 7695083
+          bytes="$(wc -c < "$RUNNER_TEMP/white-christmas-nps-original.jpg")"
+          test "$bytes" -ge 8000000
+          test "$bytes" -le 11000000
+          file "$RUNNER_TEMP/white-christmas-nps-original.jpg"
 
       - name: Install the one-time pinned raster renderer
         shell: bash
@@ -44,7 +45,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/white-christmas-visual-discovery-venv"
           "$RUNNER_TEMP/white-christmas-visual-discovery-venv/bin/python" -m pip install --disable-pip-version-check Pillow==11.3.0
 
-      - name: Render source master, social, Discover and six real thumbnails
+      - name: Render source master, social, Discover and six real thumbnails for inspection
         shell: bash
         run: |
           set -euo pipefail
@@ -59,20 +60,15 @@ jobs:
           root = Path.cwd()
           original = Path(sys.argv[1])
           original_bytes = original.read_bytes()
-          expected_sha1 = "e3e4030058614b4aa64b6cea5c2a02cb307a7bfd"
-          if len(original_bytes) != 7695083 or hashlib.sha1(original_bytes).hexdigest() != expected_sha1:
-              raise SystemExit("NPS Commons original failed exact byte/SHA-1 verification")
-
           with Image.open(original) as raw:
-              if raw.format != "JPEG" or raw.size != (4608, 3456):
-                  raise SystemExit(f"Unexpected original format/dimensions: {raw.format} {raw.size}")
+              if raw.format != "JPEG" or raw.size != (4497, 3274):
+                  raise SystemExit(f"Unexpected NPS original format/dimensions: {raw.format} {raw.size}")
               source = ImageOps.exif_transpose(raw).convert("RGB")
 
-          # One deliberate 16:9 master crop; preserve the real dunes, snow and Lake Superior beach.
+          # Deliberate centered 16:9 crop from the NPS winter-pine original.
           master_image = ImageOps.fit(source, (1600, 900), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
           master_path = root / "public/assets/visual-discovery/white-christmas-michigan-source.webp"
           master_image.save(master_path, format="WEBP", quality=90, method=6)
-          master_bytes = master_path.read_bytes()
 
           def sha256(path):
               return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -104,7 +100,6 @@ jobs:
                   "sha256": sha256(path),
                   "quality": quality,
               }
-
               for thumb_width in (160, 390, 600):
                   thumb_height = round(height * thumb_width / width)
                   thumb = crop.resize((thumb_width, thumb_height), Image.Resampling.LANCZOS)
@@ -117,14 +112,13 @@ jobs:
 
           if master_image.size != (1600, 900) or master_path.stat().st_size > 300 * 1024:
               raise SystemExit("Invalid or oversized 16:9 source master")
-
           result = {
               "original": {
-                  "path": str(original),
+                  "sourcePage": "https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa",
+                  "assetId": "b8c29a8e-c41f-4c33-acef-847344717bfa",
                   "format": "JPEG",
-                  "dimensions": [4608, 3456],
+                  "dimensions": [4497, 3274],
                   "bytes": len(original_bytes),
-                  "sha1": expected_sha1,
                   "sha256": hashlib.sha256(original_bytes).hexdigest(),
               },
               "master": {
@@ -139,39 +133,7 @@ jobs:
           print("VISUAL_DISCOVERY_ASSET_MANIFEST=" + json.dumps(result, sort_keys=True))
           PY
 
-      - name: Commit only the source master, two derivatives and six thumbnail proofs
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REF" = 'refs/heads/agents/visual-discovery-white-christmas-activation-20261211'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            public/assets/visual-discovery/white-christmas-michigan-source.webp \
-            public/assets/visual-discovery/white-christmas-michigan-social.jpg \
-            public/assets/visual-discovery/white-christmas-michigan-discover.jpg \
-            docs/visual-discovery-evidence/white-christmas-michigan/
-          git diff --cached --check
-          expected="$(printf '%s\\n' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/discover-160.jpg' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/discover-390.jpg' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/discover-600.jpg' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/social-160.jpg' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/social-390.jpg' \
-            'docs/visual-discovery-evidence/white-christmas-michigan/social-600.jpg' \
-            'public/assets/visual-discovery/white-christmas-michigan-discover.jpg' \
-            'public/assets/visual-discovery/white-christmas-michigan-social.jpg' \
-            'public/assets/visual-discovery/white-christmas-michigan-source.webp' | sort)"
-          actual="$(git diff --cached --name-only | sort)"
-          if [ "$actual" != "$expected" ]; then
-            printf 'Unexpected staged paths\\nEXPECTED:\\n%s\\nACTUAL:\\n%s\\n' "$expected" "$actual"
-            exit 1
-          fi
-          git commit -m "Render White Christmas Visual Discovery image assets [skip ci]"
-          git push origin HEAD:refs/heads/agents/visual-discovery-white-christmas-activation-20261211
-
       - name: Preserve original and rendered bytes for independent inspection
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: white-christmas-visual-discovery-render
