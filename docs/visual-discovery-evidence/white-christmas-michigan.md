@@ -7,89 +7,93 @@
 
 ## Change intake and ownership
 
-- Re-ran change-intake against the owning repository before implementation.
+- Re-ran change-intake against the owning repository before implementation and again after the interrupted run.
 - Starting `main`: `74335c47cf0bffe019e77da38d55a771fe70954b`.
-- No open PRs at intake; no overlapping work.
-- The central `chrisizworski-com/config/visual-discovery.json` catalog intentionally excludes this independently owned page. Its canonical was verified against the existing page canonical and the central tool-network registry. This repository now carries the local per-canonical manifest at `config/visual-discovery.json`.
-- No changes to the central repository, PR #2259, Isle Royale, PR #2205, other pages, API routes, the route manifest, ads, or sitemap.
+- Recovered and reused branch `agents/visual-discovery-white-christmas-activation-20261211`; no existing PR at reconciliation.
+- The local per-canonical manifest is `config/visual-discovery.json`; this page is owned and deployed by this repository.
+- No changes to the central repository, PR #2259, Isle Royale, PR #2205, other pages, API routes, route manifest, ads or sitemap.
 
 ## Baseline diagnosis
 
-Before implementation, the live page had:
+Before activation:
+- `og:image` and `twitter:image` pointed to the existing on-page hero `/assets/white-christmas-hero-final.webp`.
+- `twitter:card` was already `summary_large_image`.
+- JSON-LD already contained Person, WebSite and WebPage, but lacked `primaryImageOfPage` and `ImageObject`.
+- `max-image-preview:large` was already present.
+- Canonical and Chris Izworski Person identity were correct.
+- Visible `Built by Chris Izworski` attribution was already present.
 
-- `og:image` and `twitter:image`: `/assets/white-christmas-hero-final.webp`.
-- `twitter:card`: `summary_large_image`.
-- JSON-LD: Person, WebSite and WebPage; no `primaryImageOfPage` or `ImageObject`.
-- `max-image-preview:large`: already present.
-- Canonical and Chris Izworski Person identity: already correct.
-- Visible `Built by Chris Izworski` attribution: already present.
-
-The existing on-page hero image and visitor experience remain unchanged. The new photograph is specifically the social/Discover preview image and is identified as such in the visible credit. Derivative paths are nested under the existing main-domain rewrite `/white-christmas-michigan/:path*`, so both canonical-domain image URLs route to this owning repository without a central-repository change.
+The on-page hero and visitor experience remain unchanged. The new authentic NPS photograph is used for social and Discover preview metadata and is explicitly identified as an archival preview photograph.
 
 ## Composition decision — Experience OS
 
-Three alternatives were compared:
+Three materially different preview concepts were compared:
+1. **Photo-led — selected.** The actual Grand Sable Dunes and snow/ice-covered beach provide recognizable Michigan winter geography and a truthful visual for the White Christmas topic.
+2. **Map/data-led — not selected.** A static probability map would be less legible at social-thumbnail sizes and could be mistaken for current snow cover or a live forecast.
+3. **Tool-output-led — not selected.** A screenshot of current city odds would become stale and could misrepresent values when shared later.
 
-1. **Photo-led — selected.** A genuine NPS winter photograph of snow-covered pines at Pictured Rocks reads as a Michigan winter scene at thumbnail size, gives the statewide hub a distinctive visual, and does not imply live conditions.
-2. **Map/data-led — not selected.** A static probability map would be less legible at social-thumbnail sizes and could be mistaken for current snow cover or a current forecast.
-3. **Tool-output-led — not selected.** A screenshot of city odds or a live estimate would become stale and could misrepresent current values when shared later.
+No text overlay, fabricated interface, current-condition claim or AI-generated depiction is used.
 
-No text overlay, fabricated interface, current-condition claim, or AI-generated depiction is used.
+## Photo source, place and rights
 
-## Photo source and rights
-
-- **Photograph:** Snow-covered pine trees at sunrise, Pictured Rocks National Lakeshore, Alger County, Michigan.
-- **Photographer / credit:** H. Bradburn / National Park Service (NPS).
-- **Date:** December 15, 2024.
-- **NPS asset record:** https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa
+- **NPS title:** Grand Sable Dunes and Beach in Winter.
+- **NPS description/alt:** Grand Sable Dunes rise from the snow and ice covered beach.
+- **Location:** Pictured Rocks National Lakeshore, Alger County, Michigan; NPS coordinates 46.513500213623, -86.4669036865234.
+- **Photo credit:** National Park Service (NPS).
+- **Create/content date:** February 17, 2018.
+- **Official NPS asset record:** https://npgallery.nps.gov/AssetDetail/86b968b0-d89b-4300-ae16-7352f572db0d
 - **Rights:** NPS records **Public domain: Full Granting Rights**.
-- **Original:** 4497 × 3274 JPEG, 10,016,351 bytes.
-- **Original SHA-256:** `16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc`.
+- **Original file:** `DSCN2243.JPG`, JPEG, 4608 × 3456, 7,695,083 bytes.
+- **Original SHA-256:** `e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c`.
 
-The original file was downloaded from the official NPS asset endpoint, inspected as image bytes, and verified as a 4497 × 3274 JPEG. The photo shows the intended subject: snow-covered pine trees and snow on the ground at Pictured Rocks. It is archival, not current conditions.
+The actual original JPEG was downloaded from the official NPS asset endpoint and inspected. The image shows Grand Sable Dunes rising along the snow- and ice-covered beach. Its source date is February 17, 2018. This is historical imagery, not current conditions. The exact original bytes, dimensions and SHA-256 were verified in the one-time render job; the source file is retained as a temporary workflow artifact rather than committed to the public repository.
 
 ## Derivative production
 
-- One-time renderer: Pillow 11.3.0 in a branch-scoped GitHub Actions workflow.
-- Workflow run: https://github.com/izworskic/national-white-christmas/actions/runs/48851073830
-- Asset render commit: `8745240829fcbb2703b08a4b9e89fe8323d5c125`.
-- The temporary workflow was removed after the binary assets were committed; no temporary workflow remains in the final diff.
-- Source master: centered 16:9 crop from the NPS original, 1600 × 900 WebP.
-- Social derivative: centered crop `[0,30,1600,870]`, 1200 × 630 JPEG.
-- Discover derivative: full 16:9 master crop `[0,0,1600,900]`, 1200 × 675 JPEG.
-- Both public derivatives are below 300 KiB.
-- Original source image is not committed; source page, original SHA-256, dimensions and byte count are retained in the local manifest and photo-credit record.
+- **One-time renderer:** Pillow 11.3.0 in a branch-scoped GitHub Actions workflow.
+- **Successful render run:** https://github.com/izworskic/national-white-christmas/actions/runs/48854003315
+- **Asset render commit:** `ef549802c856e50ca69f67289505c81290e22df0`.
+- **Temporary workflow:** removed in commit `096ed65dbe022894c063a1ddfa47eac146ec1e82`; no temporary renderer remains in the branch diff.
+- **Original:** 4608 × 3456 JPEG, 7,695,083 bytes, SHA-256 `e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c`.
+- **Source master:** centered 16:9 crop, 1600 × 900 WebP, 190,784 bytes, SHA-256 `21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117`.
+- **Social derivative:** 1200 × 630 JPEG, 143,305 bytes, SHA-256 `ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16`.
+- **Discover derivative:** 1200 × 675 JPEG, 153,028 bytes, SHA-256 `c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00`.
+- Both public derivatives are below 300 KiB. The original source is not committed.
 
 | Asset | Dimensions | Bytes | SHA-256 |
 |---|---:|---:|---|
-| Source master | 1600 × 900 WebP | 320,592 | `acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7` |
-| Social | 1200 × 630 JPEG | 228,131 | `7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107` |
-| Discover | 1200 × 675 JPEG | 234,769 | `1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049` |
+| Source master | 1600 × 900 WebP | 190,784 | `21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117` |
+| Social | 1200 × 630 JPEG | 143,305 | `ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16` |
+| Discover | 1200 × 675 JPEG | 153,028 | `c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00` |
 
 ## Thumbnail review
 
-All six actual thumbnails were reviewed after rendering. The snow-covered trees and ground remain recognizable at 160px; the 390px and 600px versions retain the forest detail and sunrise atmosphere.
+All six actual rendered thumbnail files were inspected after rendering:
 
 | Variant | 160px | 390px | 600px |
 |---|---|---|---|
-| Social | ![Social 160px](white-christmas-michigan/social-160.jpg) | ![Social 390px](white-christmas-michigan/social-390.jpg) | ![Social 600px](white-christmas-michigan/social-600.jpg) |
-| Discover | ![Discover 160px](white-christmas-michigan/discover-160.jpg) | ![Discover 390px](white-christmas-michigan/discover-390.jpg) | ![Discover 600px](white-christmas-michigan/discover-600.jpg) |
+| Social | 160 × 84, 4,060 bytes | 390 × 205, 17,626 bytes | 600 × 315, 38,713 bytes |
+| Discover | 160 × 90, 4,316 bytes | 390 × 219, 19,034 bytes | 600 × 338, 41,691 bytes |
 
-**Thumbnail verdict:** PASS — same-agent, non-blind expert inspection. Owner preview review is still required.
+At 160px the dune face and snow/ice-covered beach remain identifiable. The 390px and 600px crops retain the shoreline, dune face and tree-line detail. The composition has no text overlay and the historical date is carried in alt text, visible attribution and structured data.
+
+**Thumbnail verdict:** PASS — same-agent, non-blind expert inspection. Owner Vercel preview inspection remains required.
 
 ## Entity and implementation preservation
 
-- Chris Izworski Person `@id`: `https://chrisizworski.com/#person` — retained.
-- Visible `Built by Chris Izworski` attribution — retained.
+- Chris Izworski Person `@id`: `https://chrisizworski.com/#person` — preserved.
+- Visible `Built by Chris Izworski` attribution — preserved.
 - OG/Twitter point to the social derivative.
 - JSON-LD `primaryImageOfPage` and `ImageObject` point to the Discover derivative.
 - `max-image-preview:large` remains.
-- Canonical, page title, on-page hero, route, live estimate behavior, API, ads and sitemap are unchanged.
-- Photo credit and the historical/not-current-conditions disclosure are visible in the footer.
-- Static HTML/JSON-LD only; no new runtime JavaScript, APIs, or dependencies.
+- Canonical, title, on-page hero, route, live estimate behavior, API, ads and sitemap are unchanged.
+- Photo credit and historical/not-current-conditions disclosure are visible in the footer.
+- Static HTML/JSON-LD only; no new runtime JavaScript, API, dependency or persistent workflow.
 
 ## Product Engineering OS release state
 
-- Binary source and derivatives verified; image dimensions and SHA-256 values pinned in the local manifest and regression test.
-- Exact-head CI and Vercel preview verification remain release gates.
-- This change is not merged. Owner inspection of the Vercel preview is required before any merge.
+- Actual original NPS bytes and all nine rendered assets were inspected; formats, dimensions, sizes and hashes are pinned in the local manifest and regression test.
+- The initial temporary-renderer commit guard failed because its expected-path list was escaped incorrectly. The guard was corrected without weakening it; the second run completed successfully and committed only the nine expected binary assets.
+- The temporary workflow was then removed.
+- Exact-head PR CI, rendered preview verification and final three-hat review remain release gates.
+- Not merged. Owner inspection of the exact-head Vercel preview is required before merge.
