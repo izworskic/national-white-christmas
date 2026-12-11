@@ -97,6 +97,61 @@ class MirrorFallbackTests(unittest.TestCase):
             eod._get = original
 
 
+class BuilderFallbackTests(unittest.TestCase):
+    """Dec 11 2026: AWS answered HTTP 503 for the unpublished newest run and the job crashed
+    instead of using the older run that was ready."""
+
+    def _main(self, outcomes):
+        import contextlib, io, tempfile
+        newest = dt.datetime(2026, 12, 11, 0, tzinfo=UTC)
+        older = dt.datetime(2026, 12, 10, 12, tzinfo=UTC)
+        runs = [(newest, 348), (older, 360)]
+
+        def fake_build(run, step, target, now):
+            kind = outcomes[runs.index((run, step))]
+            if kind == "error":
+                raise RuntimeError("aws: HTTP 503")
+            if kind == "missing":
+                raise eod.NotPublished("not published yet")
+            return {"run": run.strftime("%Y-%m-%dT%H:%M:%SZ"), "valid": target.isoformat(), "mirror": "google"}
+
+        saved = build.build, build.candidate_runs
+        build.build = fake_build
+        build.candidate_runs = lambda now, target: ("ok", runs)
+        out = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(out):
+                path = Path(tmp) / "ens.json.gz"
+                code = build.main([str(path), "--now", "2026-12-11T01:15:00Z"])
+                written = path.exists()
+        finally:
+            build.build, build.candidate_runs = saved
+        return code, out.getvalue(), written
+
+    def test_mirror_error_on_newest_run_falls_back_to_the_older_run(self):
+        code, text, written = self._main(["error", "ok"])
+        self.assertEqual(code, 0)
+        self.assertIn('"status": "run_error", "run": "2026-12-11T00:00:00+00:00"', text)
+        self.assertIn('"status": "ok", "run": "2026-12-10T12:00:00Z"', text)
+        self.assertTrue(written)
+
+    def test_errors_that_leave_nothing_to_publish_fail_the_job(self):
+        code, text, written = self._main(["error", "missing"])
+        self.assertEqual(code, 1)
+        self.assertIn('"run_errors": 1', text)
+        self.assertFalse(written)
+
+    def test_nothing_published_yet_stays_a_quiet_success(self):
+        code, text, written = self._main(["missing", "missing"])
+        self.assertEqual(code, 0)
+        self.assertIn('"run_errors": 0', text)
+
+    def test_schedule_runs_every_three_hours_in_december(self):
+        wf = (ROOT / ".github/workflows/ecmwf-christmas-forecast.yml").read_text()
+        self.assertIn('cron: "23 */3 1-25 12 *"', wf)
+        self.assertIn("shell: bash", wf)
+
+
 class EncodingTests(unittest.TestCase):
     def test_round_trip_null_and_cap(self):
         values = [0, 1, 50, None, 89, 200, -3]

@@ -116,7 +116,7 @@ test("the ensemble adds no Vercel function and publishes outside main",()=>{
   assert.deepEqual(Object.keys(vercel.functions),["api/national-white-christmas.js"]);
   assert.ok(!fs.existsSync(path.join(root,"api/ecmwf-christmas-ensemble.js")),"helper must stay out of api/, where every file becomes a function");
   const wf=fs.readFileSync(path.join(root,".github/workflows/ecmwf-christmas-forecast.yml"),"utf8");
-  assert.match(wf,/cron: "50 8,20 1-25 12 \*"/);
+  assert.match(wf,/cron: "23 \*\/3 1-25 12 \*"/); // every 3 h in Dec 1-25: GitHub skipped or delayed many twice-daily runs
   assert.match(wf,/gh release upload/);
   assert.doesNotMatch(wf,/git push/);
   assert.match(fs.readFileSync(path.join(root,"lib/ecmwf-christmas-ensemble.js"),"utf8"),/releases\/download\/ecmwf-christmas-forecast\/christmas-snow-ensemble\.json\.gz/);
