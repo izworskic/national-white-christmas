@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "status": "draft",
+  "entries": [
+    {
+      "id": "white-christmas-michigan",
+      "canonical": "https://chrisizworski.com/white-christmas-michigan/",
+      "status": "approved-source-candidate",
+      "source": "assets/visual-discovery/white-christmas-michigan-source.webp",
+      "sourceDimensions": [
+        1600,
+        900
+      ],
+      "sourceUrl": "https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa",
+      "rights": "Public domain: Full Granting Rights (NPS NPGallery asset record).",
+      "creator": "H. Bradburn / National Park Service (NPS)",
+      "date": "2024-12-15",
+      "alt": "A row of tall pine trees covered in snow at sunrise at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from December 15, 2024; not current conditions.",
+      "outputs": {
+        "social": {
+          "size": [
+            1200,
+            630
+          ],
+          "box": [
+            0,
+            30,
+            1600,
+            870
+          ],
+          "path": "/assets/visual-discovery/white-christmas-michigan-social.jpg",
+          "bytes": 228131,
+          "sha256": "7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107"
+        },
+        "discover": {
+          "size": [
+            1200,
+            675
+          ],
+          "box": [
+            0,
+            0,
+            1600,
+            900
+          ],
+          "path": "/assets/visual-discovery/white-christmas-michigan-discover.jpg",
+          "bytes": 234769,
+          "sha256": "1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049"
+        }
+      },
+      "notes": "Photo-led preview selected after comparing photo-led, map/data-led and tool-output-led compositions. Historical photograph, not current conditions. Existing on-page hero, route, title, visitor behavior, API, ads and Person identity remain unchanged. Thumbnail review passed; owner preview approval pending.",
+      "sourceSha256": "16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc",
+      "masterSha256": "acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7",
+      "originalSource": {
+        "assetId": "b8c29a8e-c41f-4c33-acef-847344717bfa",
+        "fileName": "P1057248.jpg",
+        "url": "https://npgallery.nps.gov/GetAsset/b8c29a8e-c41f-4c33-acef-847344717bfa/original.jpg?",
+        "sourcePage": "https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa",
+        "format": "image/jpeg",
+        "dimensions": [
+          4497,
+          3274
+        ],
+        "bytes": 10016351,
+        "sha256": "16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc"
+      },
+      "crop": "Centered 16:9 crop from the NPS original to a 1600x900 WebP master; social derivative uses master crop [0,30,1600,870]; Discover derivative uses [0,0,1600,900].",
+      "evidence": {
+        "workflow": "https://github.com/izworskic/national-white-christmas/actions/runs/48851073830",
+        "renderer": "Pillow 11.3.0 (one-time branch-scoped GitHub Actions renderer; removed after asset commit)",
+        "renderHead": "8745240829fcbb2703b08a4b9e89fe8323d5c125",
+        "thumbnailWidths": [
+          160,
+          390,
+          600
+        ],
+        "thumbnailReview": "pass",
+        "reviewType": "same-agent non-blind expert",
+        "publication": "not approved; awaiting owner Vercel preview inspection",
+        "thumbnails": [
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-160.jpg",
+            "size": [
+              160,
+              84
+            ],
+            "bytes": 5785,
+            "sha256": "931c85e4dc2a1ea0a5cae585d9b035f8f1890a0c7ca5ae365a327c5d9ae8ac90"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-390.jpg",
+            "size": [
+              390,
+              205
+            ],
+            "bytes": 27829,
+            "sha256": "0ac03a5517aaf4ad11d07f930d066b710ad3c72643c4b9cbf71dab3f30c92438"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-600.jpg",
+            "size": [
+              600,
+              315
+            ],
+            "bytes": 62219,
+            "sha256": "c47d410a5fecb0691268a6bd4a2d690839c1a9b17cb8b1c587a73a17b9ce1680"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-160.jpg",
+            "size": [
+              160,
+              90
+            ],
+            "bytes": 5884,
+            "sha256": "debaabe368b8cbd6146750f06ca3fc664ac430fec816a2f2a4132086e3050d9e"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-390.jpg",
+            "size": [
+              390,
+              219
+            ],
+            "bytes": 28442,
+            "sha256": "f0fe4c1a761209ebf5819131d092e854f721fbde7562f5844245e605b2a9d1d5"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-600.jpg",
+            "size": [
+              600,
+              338
+            ],
+            "bytes": 64101,
+            "sha256": "a5e011c206687791121fd0c9fca4d7ef3d27bbbd25d23ae68a79e42520568ae6"
+          }
+        ]
+      }
+    }
+  ]
+}
