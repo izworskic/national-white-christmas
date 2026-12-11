@@ -133,7 +133,38 @@ jobs:
           print("VISUAL_DISCOVERY_ASSET_MANIFEST=" + json.dumps(result, sort_keys=True))
           PY
 
+      - name: Commit only the source master, two derivatives and six thumbnail proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/agents/visual-discovery-white-christmas-activation-20261211'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            public/assets/visual-discovery/white-christmas-michigan-source.webp \
+            public/assets/visual-discovery/white-christmas-michigan-social.jpg \
+            public/assets/visual-discovery/white-christmas-michigan-discover.jpg \
+            docs/visual-discovery-evidence/white-christmas-michigan/
+          git diff --cached --check
+          cat > "$RUNNER_TEMP/expected-visual-discovery-paths.txt" <<'EOF'
+          docs/visual-discovery-evidence/white-christmas-michigan/discover-160.jpg
+          docs/visual-discovery-evidence/white-christmas-michigan/discover-390.jpg
+          docs/visual-discovery-evidence/white-christmas-michigan/discover-600.jpg
+          docs/visual-discovery-evidence/white-christmas-michigan/social-160.jpg
+          docs/visual-discovery-evidence/white-christmas-michigan/social-390.jpg
+          docs/visual-discovery-evidence/white-christmas-michigan/social-600.jpg
+          public/assets/visual-discovery/white-christmas-michigan-discover.jpg
+          public/assets/visual-discovery/white-christmas-michigan-social.jpg
+          public/assets/visual-discovery/white-christmas-michigan-source.webp
+          EOF
+          sort -o "$RUNNER_TEMP/expected-visual-discovery-paths.txt" "$RUNNER_TEMP/expected-visual-discovery-paths.txt"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/actual-visual-discovery-paths.txt"
+          diff -u "$RUNNER_TEMP/expected-visual-discovery-paths.txt" "$RUNNER_TEMP/actual-visual-discovery-paths.txt"
+          git commit -m "Render White Christmas Visual Discovery image assets [skip ci]"
+          git push origin HEAD:refs/heads/agents/visual-discovery-white-christmas-activation-20261211
+
       - name: Preserve original and rendered bytes for independent inspection
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: white-christmas-visual-discovery-render
