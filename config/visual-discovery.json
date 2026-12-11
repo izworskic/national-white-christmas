@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "status": "draft",
+  "entries": [
+    {
+      "id": "white-christmas-michigan",
+      "canonical": "https://chrisizworski.com/white-christmas-michigan/",
+      "status": "ready-for-owner-preview",
+      "source": "white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp",
+      "sourceDimensions": [
+        1600,
+        900
+      ],
+      "sourceUrl": "https://npgallery.nps.gov/AssetDetail/86b968b0-d89b-4300-ae16-7352f572db0d",
+      "rights": "Public domain: Full Granting Rights (NPS NPGallery asset record).",
+      "creator": "National Park Service (NPS)",
+      "date": "2018-02-17",
+      "alt": "Grand Sable Dunes rise from the snow- and ice-covered beach at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from February 17, 2018; not current conditions.",
+      "outputs": {
+        "social": {
+          "size": [
+            1200,
+            630
+          ],
+          "box": [
+            0,
+            30,
+            1600,
+            870
+          ],
+          "path": "/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg",
+          "bytes": 143305,
+          "sha256": "ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16"
+        },
+        "discover": {
+          "size": [
+            1200,
+            675
+          ],
+          "box": [
+            0,
+            0,
+            1600,
+            900
+          ],
+          "path": "/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg",
+          "bytes": 153028,
+          "sha256": "c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00"
+        }
+      },
+      "notes": "The requested NPS Grand Sable Dunes and Beach in Winter photograph is the source for both preview derivatives. Photographed February 17, 2018; archival image, not current conditions. Existing on-page hero, route, title, visitor behavior, API, ads and Person identity remain unchanged. Six actual thumbnails reviewed at 160, 390 and 600px; owner Vercel preview approval pending.",
+      "sourceSha256": "e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c",
+      "masterSha256": "21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117",
+      "originalSource": {
+        "assetId": "86b968b0-d89b-4300-ae16-7352f572db0d",
+        "fileName": "DSCN2243.JPG",
+        "url": "https://npgallery.nps.gov/GetAsset/86b968b0-d89b-4300-ae16-7352f572db0d/original.jpg?",
+        "sourcePage": "https://npgallery.nps.gov/AssetDetail/86b968b0-d89b-4300-ae16-7352f572db0d",
+        "format": "image/jpeg",
+        "dimensions": [
+          4608,
+          3456
+        ],
+        "bytes": 7695083,
+        "sha256": "e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c"
+      },
+      "crop": "Centered 16:9 crop from the official NPS original to a 1600x900 WebP master; social derivative uses master crop [0,30,1600,870]; Discover derivative uses [0,0,1600,900].",
+      "evidence": {
+        "workflow": "https://github.com/izworskic/national-white-christmas/actions/runs/48854003315",
+        "renderer": "Pillow 11.3.0 (one-time branch-scoped GitHub Actions renderer; removed after asset commit)",
+        "renderHead": "ef549802c856e50ca69f67289505c81290e22df0",
+        "thumbnailWidths": [
+          160,
+          390,
+          600
+        ],
+        "thumbnailReview": "pass",
+        "reviewType": "same-agent non-blind expert",
+        "publication": "not approved; awaiting owner Vercel preview inspection",
+        "thumbnails": [
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-160.jpg",
+            "size": [
+              160,
+              84
+            ],
+            "bytes": 4060,
+            "sha256": "8deec703385f25f530cdbc18e9272eeb4ad3a877679072fa4fa27ee3c5a133f6"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-390.jpg",
+            "size": [
+              390,
+              205
+            ],
+            "bytes": 17626,
+            "sha256": "56e9d21eb667081fdd89390fc00d6815a14b682e6ca81fa7a6edde4b27918756"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/social-600.jpg",
+            "size": [
+              600,
+              315
+            ],
+            "bytes": 38713,
+            "sha256": "77605af155c2c60a101b119a216cfcaee8a4e2779c8545ab091b89174c535aca"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-160.jpg",
+            "size": [
+              160,
+              90
+            ],
+            "bytes": 4316,
+            "sha256": "9b3a744686ab906079740c8814f7cfd7137b57fd4f2bb58a40435049521ecad3"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-390.jpg",
+            "size": [
+              390,
+              219
+            ],
+            "bytes": 19034,
+            "sha256": "7d464c1fefebd841e4496203a5cfab9b06d15be85a3625850f63434a2451e452"
+          },
+          {
+            "path": "docs/visual-discovery-evidence/white-christmas-michigan/discover-600.jpg",
+            "size": [
+              600,
+              338
+            ],
+            "bytes": 41691,
+            "sha256": "4d5dd458c2247ee2baf93346aade9a72b721b003de09223becf4c9594cd352a4"
+          }
+        ],
+        "thumbnailNotes": "All six actual JPEGs inspected. At 160px the Grand Sable dune face and snow/ice-covered beach remain identifiable; 390px and 600px preserve shoreline, dune and tree-line detail. Historical source date is carried in alt text, visible credit and ImageObject."
+      }
+    }
+  ]
+}
