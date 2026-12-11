@@ -2,31 +2,32 @@
 
 ## Social and Discover preview photograph
 
-- **Photograph:** Snow-covered pine trees at sunrise at Pictured Rocks National Lakeshore, Michigan.
-- **Photographer / credit:** H. Bradburn / National Park Service (NPS).
-- **Photograph date:** December 15, 2024.
-- **NPS asset ID:** `b8c29a8e-c41f-4c33-acef-847344717bfa`.
-- **Official NPS asset record:** https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa
-- **Original asset URL:** https://npgallery.nps.gov/GetAsset/b8c29a8e-c41f-4c33-acef-847344717bfa/original.jpg?
-- **Original file:** `P1057248.jpg`, JPEG, 4497 × 3274, 10,016,351 bytes.
-- **Original SHA-256:** `16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc`.
+- **Photograph:** Grand Sable Dunes and Beach in Winter; Grand Sable Dunes rise from the snow- and ice-covered beach.
+- **Location:** Pictured Rocks National Lakeshore, Alger County, Michigan, USA.
+- **Photographer / credit:** National Park Service (NPS).
+- **Photograph date:** February 17, 2018.
+- **NPS asset ID:** `86b968b0-d89b-4300-ae16-7352f572db0d`.
+- **Official NPS asset record:** https://npgallery.nps.gov/AssetDetail/86b968b0-d89b-4300-ae16-7352f572db0d
+- **Original asset URL:** https://npgallery.nps.gov/GetAsset/86b968b0-d89b-4300-ae16-7352f572db0d/original.jpg?
+- **Original file:** `DSCN2243.JPG`, JPEG, 4608 × 3456, 7,695,083 bytes.
+- **Original SHA-256:** `e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c`.
 
 ### Rights basis and attribution
 
-The NPS NPGallery asset record identifies the photograph as **Public domain: Full Granting Rights** and gives the credit as **H. Bradburn / NPS**. This activation uses that public-domain asset and retains the photographer/agency credit.
+The official NPS NPGallery asset record identifies the photograph as **Public domain: Full Granting Rights** and gives the photo credit as **NPS**. The actual original JPEG was downloaded from the NPS asset endpoint, checked as a 4608 × 3456 JPEG, hashed, and visually inspected. It shows the named Grand Sable Dunes and the snow- and ice-covered beach at Pictured Rocks National Lakeshore.
 
 Visible attribution on the page:
 
-> Social preview photograph: snow-covered pine trees at Pictured Rocks National Lakeshore. Photo: H. Bradburn / National Park Service (NPS); NPS lists the asset as public domain with Full Granting Rights. Photographed December 15, 2024; archival image, not current conditions.
+> Social preview photograph: Grand Sable Dunes rising from the snow- and ice-covered beach at Pictured Rocks National Lakeshore, Michigan. Photo: National Park Service (NPS); NPS lists the asset as public domain with Full Granting Rights. Photographed February 17, 2018; archival image, not current conditions.
 
-The photograph is historical. It must not be represented as a live view or as evidence of current snow conditions.
+The photograph is historical. It is not a live view and must not be represented as evidence of current snow, ice, beach or access conditions.
 
 ### Committed derivatives
 
 | Asset | Dimensions | Bytes | SHA-256 |
 |---|---:|---:|---|
-| Source master — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp` | 1600 × 900 | 320,592 | `acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7` |
-| Social — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg` | 1200 × 630 | 228,131 | `7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107` |
-| Discover — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg` | 1200 × 675 | 234,769 | `1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049` |
+| Source master — `public/assets/visual-discovery/white-christmas-michigan-source.webp` | 1600 × 900 | 190,784 | `21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117` |
+| Social — `public/assets/visual-discovery/white-christmas-michigan-social.jpg` | 1200 × 630 | 143,305 | `ae7caa0015fedd5bda495ffcac57edda44185da6c2dd0ec03e8760de78460b16` |
+| Discover — `public/assets/visual-discovery/white-christmas-michigan-discover.jpg` | 1200 × 675 | 153,028 | `c6809dacc7da386aafb5aff057ec608b9248230069497ea902aee9a602c11e00` |
 
-Both public derivatives are JPEGs under the 300 KiB ceiling. The original NPS file is not committed; the original source URL, byte count and hash are retained in `config/visual-discovery.json`.
+Both public derivatives are JPEGs under the 300 KiB ceiling. The original NPS file is not committed; its source URL, asset ID, dimensions, byte count and hash are retained in `config/visual-discovery.json`.
