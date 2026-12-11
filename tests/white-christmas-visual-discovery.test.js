@@ -102,7 +102,7 @@ test("JSON-LD binds the Discover derivative to an ImageObject and preserves Chri
   assert.equal(image.creator.name, "National Park Service");
   assert.equal(image.copyrightHolder.name, "National Park Service");
   assert.equal(image.license, assetPage);
-  assert.match(image.creditText, /National Park Service \\(NPS\\)/);
+  assert.ok(image.creditText.includes("National Park Service (NPS)"));
   assert.match(image.copyrightNotice, /Public domain: Full Granting Rights/);
   assert.equal(image.representativeOfPage, true);
 });
