@@ -8,8 +8,8 @@ const root = path.resolve(__dirname, "..");
 const page = readFileSync(path.join(root, "public/white-christmas-michigan/index.html"), "utf8");
 const catalog = JSON.parse(readFileSync(path.join(root, "config/visual-discovery.json"), "utf8"));
 const entry = catalog.entries.find(item => item.id === "white-christmas-michigan");
-const socialUrl = "https://chrisizworski.com/assets/visual-discovery/white-christmas-michigan-social.jpg";
-const discoverUrl = "https://chrisizworski.com/assets/visual-discovery/white-christmas-michigan-discover.jpg";
+const socialUrl = "https://chrisizworski.com/white-christmas-michigan/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg";
+const discoverUrl = "https://chrisizworski.com/white-christmas-michigan/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg";
 const assetPage = "https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa";
 
 function sha256(bytes) {

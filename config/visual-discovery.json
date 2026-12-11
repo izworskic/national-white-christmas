@@ -6,7 +6,7 @@
       "id": "white-christmas-michigan",
       "canonical": "https://chrisizworski.com/white-christmas-michigan/",
       "status": "approved-source-candidate",
-      "source": "assets/visual-discovery/white-christmas-michigan-source.webp",
+      "source": "white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp",
       "sourceDimensions": [
         1600,
         900
@@ -28,7 +28,7 @@
             1600,
             870
           ],
-          "path": "/assets/visual-discovery/white-christmas-michigan-social.jpg",
+          "path": "/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg",
           "bytes": 228131,
           "sha256": "7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107"
         },
@@ -43,7 +43,7 @@
             1600,
             900
           ],
-          "path": "/assets/visual-discovery/white-christmas-michigan-discover.jpg",
+          "path": "/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg",
           "bytes": 234769,
           "sha256": "1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049"
         }
