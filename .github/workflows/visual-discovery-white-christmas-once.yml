@@ -149,7 +149,7 @@ jobs:
             public/assets/visual-discovery/white-christmas-michigan-discover.jpg \
             docs/visual-discovery-evidence/white-christmas-michigan/
           git diff --cached --check
-          expected="$(printf '%s\\n' \
+          expected="$(printf '%s\n' \
             'docs/visual-discovery-evidence/white-christmas-michigan/discover-160.jpg' \
             'docs/visual-discovery-evidence/white-christmas-michigan/discover-390.jpg' \
             'docs/visual-discovery-evidence/white-christmas-michigan/discover-600.jpg' \
@@ -161,7 +161,7 @@ jobs:
             'public/assets/visual-discovery/white-christmas-michigan-source.webp' | sort)"
           actual="$(git diff --cached --name-only | sort)"
           if [ "$actual" != "$expected" ]; then
-            printf 'Unexpected staged paths\\nEXPECTED:\\n%s\\nACTUAL:\\n%s\\n' "$expected" "$actual"
+            printf 'Unexpected staged paths\nEXPECTED:\n%s\nACTUAL:\n%s\n' "$expected" "$actual"
             exit 1
           fi
           git commit -m "Render Grand Sable White Christmas Visual Discovery assets [skip ci]"
