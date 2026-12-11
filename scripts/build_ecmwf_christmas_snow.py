@@ -168,19 +168,26 @@ def main(argv=None) -> int:
     if status != "ok":
         print(json.dumps({"status": status, "target": target.isoformat()}))
         return 0
+    run_errors = 0
     for run, step in runs:
         try:
             payload = build(run, step, target, now)
         except eod.NotPublished as err:
             print(json.dumps({"status": "not_published", "run": run.isoformat(), "detail": str(err)}))
             continue
+        except RuntimeError as err:
+            # A mirror errored (e.g. HTTP 503 from AWS) while the others had nothing yet. Fall back to the
+            # older run instead of crashing; fail the job below only if no run could be built.
+            run_errors += 1
+            print(json.dumps({"status": "run_error", "run": run.isoformat(), "detail": str(err)}))
+            continue
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_bytes(gzip.compress(json.dumps(payload, separators=(",", ":")).encode("utf-8"), mtime=0))
         print(json.dumps({"status": "ok", "run": payload["run"], "valid": payload["valid"], "step_hours": step,
                           "mirror": payload["mirror"], "bytes": args.output.stat().st_size}))
         return 0
-    print(json.dumps({"status": "not_published", "target": target.isoformat()}))
-    return 0
+    print(json.dumps({"status": "not_published", "target": target.isoformat(), "run_errors": run_errors}))
+    return 1 if run_errors else 0
 
 
 if __name__ == "__main__":
