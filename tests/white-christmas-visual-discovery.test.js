@@ -10,7 +10,7 @@ const catalog = JSON.parse(readFileSync(path.join(root, "config/visual-discovery
 const entry = catalog.entries.find(item => item.id === "white-christmas-michigan");
 const socialUrl = "https://chrisizworski.com/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg";
 const discoverUrl = "https://chrisizworski.com/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg";
-const assetPage = "https://npgallery.nps.gov/AssetDetail/b8c29a8e-c41f-4c33-acef-847344717bfa";
+const assetPage = "https://npgallery.nps.gov/AssetDetail/86b968b0-d89b-4300-ae16-7352f572db0d";
 
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -71,10 +71,10 @@ test("White Christmas canonical and social metadata use the 1200x630 social deri
   assert.ok(page.includes('<meta property="og:image:width" content="1200">'));
   assert.ok(page.includes('<meta property="og:image:height" content="630">'));
   assert.ok(page.includes('<meta property="og:image:type" content="image/jpeg">'));
-  assert.ok(page.includes('<meta property="og:image:alt" content="A row of tall pine trees covered in snow at sunrise at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from December 15, 2024; not current conditions.">'));
+  assert.ok(page.includes('<meta property="og:image:alt" content="Grand Sable Dunes rise from the snow- and ice-covered beach at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from February 17, 2018; not current conditions.">'));
   assert.ok(page.includes('<meta name="twitter:card" content="summary_large_image">'));
   assert.ok(page.includes('<meta name="twitter:image" content="' + socialUrl + '">'));
-  assert.ok(page.includes('<meta name="twitter:image:alt" content="A row of tall pine trees covered in snow at sunrise at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from December 15, 2024; not current conditions.">'));
+  assert.ok(page.includes('<meta name="twitter:image:alt" content="Grand Sable Dunes rise from the snow- and ice-covered beach at Pictured Rocks National Lakeshore, Michigan. Historical NPS photograph from February 17, 2018; not current conditions.">'));
   assert.ok(page.includes('name="robots" content="index,follow,max-image-preview:large"'));
 });
 
@@ -97,11 +97,12 @@ test("JSON-LD binds the Discover derivative to an ImageObject and preserves Chri
   assert.equal(image.width, 1200);
   assert.equal(image.height, 675);
   assert.equal(image.encodingFormat, "image/jpeg");
-  assert.equal(image.dateCreated, "2024-12-15");
-  assert.equal(image.creator.name, "H. Bradburn");
+  assert.equal(image.dateCreated, "2018-02-17");
+  assert.equal(image.creator["@type"], "Organization");
+  assert.equal(image.creator.name, "National Park Service");
   assert.equal(image.copyrightHolder.name, "National Park Service");
   assert.equal(image.license, assetPage);
-  assert.match(image.creditText, /H\. Bradburn \/ National Park Service/);
+  assert.match(image.creditText, /National Park Service \\(NPS\\)/);
   assert.match(image.copyrightNotice, /Public domain: Full Granting Rights/);
   assert.equal(image.representativeOfPage, true);
 });
@@ -110,28 +111,31 @@ test("visible attribution credits the historical preview photograph", () => {
   assert.ok(page.includes('Built by <a href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a>'));
   assert.ok(page.includes("Social preview photograph:"));
   assert.ok(page.includes('href="' + assetPage + '"'));
-  assert.ok(page.includes("H. Bradburn / National Park Service (NPS)"));
-  assert.ok(page.includes("Photographed December 15, 2024; archival image, not current conditions."));
+  assert.ok(page.includes("National Park Service (NPS)"));
+  assert.ok(page.includes("Photographed February 17, 2018; archival image, not current conditions."));
   assert.ok(page.includes('href="/assets/white-christmas-hero-final.webp"'), "existing on-page hero preload remains unchanged");
 });
 
 test("local Visual Discovery manifest records the canonical, source rights and hashes", () => {
   assert.equal(catalog.version, 1);
   assert.equal(entry.canonical, "https://chrisizworski.com/white-christmas-michigan/");
-  assert.equal(entry.status, "approved-source-candidate");
+  assert.equal(entry.status, "ready-for-owner-preview");
   assert.equal(entry.sourceUrl, assetPage);
   assert.match(entry.rights, /Public domain: Full Granting Rights/);
-  assert.equal(entry.originalSource.dimensions[0], 4497);
-  assert.equal(entry.originalSource.dimensions[1], 3274);
-  assert.equal(entry.originalSource.sha256, "16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc");
+  assert.equal(entry.originalSource.dimensions[0], 4608);
+  assert.equal(entry.originalSource.dimensions[1], 3456);
+  assert.equal(entry.originalSource.sha256, "e3f3ad9e3d3f93f7acb833164cdece3ab25abcc480812f20148e11441c35a00c");
+  assert.equal(entry.originalSource.bytes, 7695083);
+  assert.equal(entry.originalSource.fileName, "DSCN2243.JPG");
   assert.equal(entry.sourceSha256, entry.originalSource.sha256);
 });
 
 test("source master and public derivatives have exact formats, dimensions, byte counts and hashes", () => {
   const master = readFileSync(path.join(root, "public", entry.source));
   assert.deepEqual(webpDimensions(master), [1600, 900]);
-  assert.equal(master.length, 320592);
-  assert.equal(sha256(master), entry.masterSha256);
+  assert.equal(master.length, 190784);
+  assert.equal(sha256(master), "21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117");
+  assert.equal(entry.masterSha256, "21a5e7ddcd672bd987cfd6baf6baf83086d1173519cc925a15cb70e1b4820117");
 
   for (const role of ["social", "discover"]) {
     const output = entry.outputs[role];
