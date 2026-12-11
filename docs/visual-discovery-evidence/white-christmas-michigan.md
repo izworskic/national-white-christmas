@@ -24,7 +24,7 @@ Before implementation, the live page had:
 - Canonical and Chris Izworski Person identity: already correct.
 - Visible `Built by Chris Izworski` attribution: already present.
 
-The existing on-page hero image and visitor experience remain unchanged. The new photograph is specifically the social/Discover preview image and is identified as such in the visible credit.
+The existing on-page hero image and visitor experience remain unchanged. The new photograph is specifically the social/Discover preview image and is identified as such in the visible credit. Derivative paths are nested under the existing main-domain rewrite `/white-christmas-michigan/:path*`, so both canonical-domain image URLs route to this owning repository without a central-repository change.
 
 ## Composition decision — Experience OS
 

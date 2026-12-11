@@ -48,7 +48,7 @@
           "sha256": "1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049"
         }
       },
-      "notes": "Photo-led preview selected after comparing photo-led, map/data-led and tool-output-led compositions. Historical photograph, not current conditions. Existing on-page hero, route, title, visitor behavior, API, ads and Person identity remain unchanged. Thumbnail review passed; owner preview approval pending.",
+      "notes": "Photo-led preview selected after comparing photo-led, map/data-led and tool-output-led compositions. Historical photograph, not current conditions. Existing on-page hero, route, title, visitor behavior, API, ads and Person identity remain unchanged. Thumbnail review passed; owner preview approval pending. Derivative paths are nested beneath the existing /white-christmas-michigan/:path* main-domain rewrite so canonical-domain image URLs resolve to this owning repository without central routing changes.",
       "sourceSha256": "16f61d01735b6dce7003f72c584da5ee75ee7e1d16cbd33b1876e54c3e2a02cc",
       "masterSha256": "acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7",
       "originalSource": {

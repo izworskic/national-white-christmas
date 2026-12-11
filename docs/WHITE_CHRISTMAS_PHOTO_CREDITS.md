@@ -25,8 +25,8 @@ The photograph is historical. It must not be represented as a live view or as ev
 
 | Asset | Dimensions | Bytes | SHA-256 |
 |---|---:|---:|---|
-| Source master — `public/white-christmas-michigan/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp` | 1600 × 900 | 320,592 | `acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7` |
-| Social — `public/white-christmas-michigan/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg` | 1200 × 630 | 228,131 | `7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107` |
-| Discover — `public/white-christmas-michigan/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg` | 1200 × 675 | 234,769 | `1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049` |
+| Source master — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-source.webp` | 1600 × 900 | 320,592 | `acddf3b439c6340ccb8e934e03954ed4f468fb6a243f6afa7b6aa304f67332e7` |
+| Social — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-social.jpg` | 1200 × 630 | 228,131 | `7bba24eae3033942c0cd76193678145be159f02e1d8ad01decb2552fbd3ae107` |
+| Discover — `public/white-christmas-michigan/assets/visual-discovery/white-christmas-michigan-discover.jpg` | 1200 × 675 | 234,769 | `1768058e6edfb69bf3a4e33334fb629fe47ce3264e34f7f285994ef9d130e049` |
 
 Both public derivatives are JPEGs under the 300 KiB ceiling. The original NPS file is not committed; the original source URL, byte count and hash are retained in `config/visual-discovery.json`.
