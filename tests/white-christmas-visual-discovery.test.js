@@ -1,11 +1,10 @@
-import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import test from "node:test";
+const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.resolve(__dirname, "..");
 const page = readFileSync(path.join(root, "public/white-christmas-michigan/index.html"), "utf8");
 const catalog = JSON.parse(readFileSync(path.join(root, "config/visual-discovery.json"), "utf8"));
 const entry = catalog.entries.find(item => item.id === "white-christmas-michigan");
