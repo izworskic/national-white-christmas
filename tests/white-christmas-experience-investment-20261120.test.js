@@ -74,8 +74,8 @@ test("the flagship retains the source-traceable result and presents an early mob
   assert.match(flagship, /id="probability"/);
   assert.match(flagship, /id="confidence"/);
   assert.match(flagship, /id="data-status"/);
-  assert.match(css, /\.wc-calculator \.wc-hero-inner/);
-  assert.match(css, /\.wc-calculator \.wc-search-row/);
+  assert.match(css, /#wc-home \.winter-scene/);
+  assert.match(css, /#wc-home \.winter-search/);
 });
 
 test("Michigan overview answers local-versus-travel decisions before historical station comparisons", () => {

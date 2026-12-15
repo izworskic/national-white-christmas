@@ -40,7 +40,7 @@ hub = replaceRequired(
   'hub social description',
 );
 hub = replaceRequired(hub, '"name":"Will I Have a White Christmas?"', '"name":"White Christmas Calculator 2026"', 'hub schema name');
-hub = replaceRequired(hub, '"dateModified":"2026-09-03"', '"dateModified":"2026-12-06"', 'hub modified date');
+hub = replaceRequired(hub, '"dateModified":"2026-09-03"', '"dateModified":"2026-12-15"', 'hub modified date');
 hub = replaceRequired(hub, '<h1>Will you have a White Christmas?</h1>', '<h1>White Christmas Calculator 2026</h1>', 'hub h1');
 hub = replaceRequired(
   hub,

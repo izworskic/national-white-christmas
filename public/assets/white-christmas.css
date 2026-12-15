@@ -2283,15 +2283,6 @@
   .wc-map-atlas .wc-map-exit a,.wc-city-lens a{transition:none!important}
 }
 
-/* Keep the calculator's existing photographed scene while exposing lookup sooner on a phone. */
-@media(max-width:430px){
-  .wc-calculator .wc-hero{min-height:0!important}
-  .wc-calculator .wc-hero-inner{padding-top:11rem!important;padding-bottom:2.3rem!important}
-  .wc-calculator .wc-hero h1{font-size:2.4rem!important;line-height:1.02!important}
-  .wc-calculator .wc-hero .lede{font-size:.94rem!important;line-height:1.43}
-  .wc-calculator .wc-search-row{margin-top:-34px!important}
-}
-
 /* Michigan: answer a home-location question or choose a possible winter getaway. */
 .wc-michigan-guide .wc-support-hero{min-height:195px}
 .wc-michigan-guide .wc-support-hero h1{font-size:clamp(2rem,4vw,3.4rem)}
@@ -2304,29 +2295,210 @@
 .wc-mi-decision:focus-visible{outline:3px solid #a66e26;outline-offset:3px}
 @media(max-width:620px){.wc-mi-decisions{grid-template-columns:1fr}.wc-michigan-guide .wc-support-hero{min-height:0}.wc-michigan-guide .wc-support-hero .wrap{padding-top:1rem;padding-bottom:1rem}}
 
-/* Local lookup and the current-year point map share one set of estimates. */
-body.wc-calculator .wc-open-map,#wc-odds-map a{display:inline-block;padding:.7rem 0;font:700 .92rem/1.35 system-ui;color:#8b1c26!important;text-decoration:underline;text-underline-offset:3px}
-#wc-local-summary{font:600 1rem/1.5 system-ui;margin-top:.6rem}
-#wc-odds-map{max-width:780px;margin:0 auto 2rem;scroll-margin-top:1rem;text-align:left;color:#143546}
-#wc-odds-map p{margin:.35rem 0;max-width:66ch;color:#344d5b;font:1rem/1.5 system-ui}
-#wc-odds-map p a{display:inline;padding:0;font:inherit}
-#wc-plot{position:relative;aspect-ratio:1000/780;background:#eff7fa;border:1px solid #c6dede;border-radius:12px 12px 0 0}
-#wc-plot svg{display:block;width:100%;height:100%;position:absolute;inset:0}
-#wc-plot button{position:absolute;transform:translate(-50%,-50%);min-width:44px;width:15%;max-width:76px;min-height:44px;padding:3px 0;border:1px solid #42657b;border-radius:8px;cursor:pointer;font:700 clamp(10px,2.5vw,13px)/1.2 system-ui;text-align:center;background:white;color:#18415a;letter-spacing:.03em;box-shadow:0 2px 4px #13334b21}
-#wc-plot button strong{display:block;font:800 clamp(13px,3.2vw,18px)/1.2 system-ui;color:inherit}
-#wc-plot button[data-odds="middle"]{background:#b4e0e6;color:#10334a}
-#wc-plot button[data-odds="higher"]{background:#144a64;color:white}
-#wc-plot button[aria-pressed="true"]{outline:3px solid #a21e2e;outline-offset:1px}
-#wc-plot button:focus-visible{outline:4px dashed #982000;outline-offset:3px}
-#wc-selection{background:white;border:1px solid #c6dede;border-top:3px solid #8b1c26;border-radius:0 0 12px 12px;padding:14px 16px 4px;font:1rem/1.5 system-ui}
-#wc-selection strong,#wc-selection span{display:block}
-#wc-selection span,#wc-odds-map .wc-map-note{font-size:.88rem}
-#wc-selection a[hidden]{display:none}
-@media(max-width:760px){
-  body.wc-calculator .wc-hero:after{display:none!important}
-  body.wc-calculator .wc-hero-inner{width:100%!important;max-width:none!important;padding:clamp(126px,32vw,180px) 18px 3rem!important}
-  body.wc-calculator .wc-hero-copy{width:100%!important;max-width:none!important}
-  body.wc-calculator .wc-hero h1{width:auto!important;max-width:none!important;font-size:clamp(1.9rem,8.8vw,2.6rem)!important;line-height:1.04!important;text-wrap:balance}
-  body.wc-calculator .wc-hero .lede{max-width:43ch!important;font-size:1rem!important;margin-top:.6rem!important}
-  body.wc-calculator .wc-hero-media{height:clamp(170px,45vw,228px)!important}
+/* Scoped to the calculator. Shared guide, city, and atlas pages keep their layouts. */
+#wc-home{
+  --winter-ink:#132f40;--winter-pine:#11534e;--winter-berry:#8f2031;
+  --winter-muted:#445f68;--winter-rule:#d6dfdc;--winter-paper:#fcfaf5;
+  background:var(--winter-paper)!important;color:var(--winter-ink);
+  font:16px/1.5 system-ui,-apple-system,sans-serif;
 }
+#wc-home [hidden]{display:none!important}
+#wc-home .winter-width,#wc-home .wc-masthead .head-in{width:min(1120px,calc(100% - clamp(32px,8vw,112px)))!important;margin-inline:auto!important}
+#wc-home :is(a,button,input,summary):focus-visible{outline:3px solid #cc7324!important;outline-offset:3px!important}
+#wc-home .wc-masthead{background:#071f32!important;border-bottom:1px solid #ffffff32!important;box-shadow:none!important}
+#wc-home .wc-masthead .head-in{min-height:52px!important;padding:0!important}
+#wc-home .wc-masthead :is(a,button){min-height:44px!important;display:inline-flex;align-items:center}
+#wc-home .wc-masthead .wc-tool-mark{font:600 17px/1.3 Georgia,serif!important}
+#wc-home .wc-header-share{border:0!important;padding:0 0 0 10px!important;background:transparent!important}
+#wc-home .winter-scene{position:relative;isolation:isolate;background:#061e32;color:#fff;margin:0;padding:clamp(26px,3vw,42px) 0 20px}
+#wc-home .winter-scene .wc-hero-media{position:absolute!important;inset:0!important;z-index:-2;height:100%!important;display:block!important;width:100%!important;overflow:hidden}
+#wc-home .winter-scene .wc-hero-media img{object-fit:cover!important;object-position:80% 55%!important;width:100%;height:100%;display:block}
+#wc-home .winter-scene .wc-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e32 4%,rgba(6,30,50,.96) 30%,rgba(6,30,50,.75) 48%,transparent 73%),linear-gradient(0deg,rgba(6,25,45,.36),transparent 53%)}
+#wc-home .winter-scene .wc-snow{z-index:-1;overflow:hidden}
+#wc-home .winter-intro,#wc-home .winter-search{width:min(55%,560px)}
+#wc-home .winter-date{color:#ffe0a0;font:700 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+#wc-home .winter-date:before{content:"";width:26px;height:1px;background:currentColor;margin-right:5px}
+#wc-home .winter-intro h1{font:normal clamp(42px,4.6vw,64px)/1.02 Georgia,serif!important;color:#fffaf0!important;letter-spacing:-.041em!important;margin:10px 0 13px!important;max-width:16ch!important;text-wrap:balance;text-shadow:none!important}
+#wc-home .winter-intro .lede{margin:0 0 20px!important;width:auto!important;max-width:52ch!important;color:#f4f8fa!important;font:400 clamp(16px,1.25vw,18px)/1.46 system-ui!important;letter-spacing:normal!important}
+#wc-home #loc{padding:5px!important;display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;gap:4px!important;margin:0!important;border:0!important;background:white!important;box-shadow:0 2px 12px #04172933!important;border-radius:10px!important;max-width:none!important}
+#wc-home #loc .wc-input-wrap{display:flex!important;align-items:center;min-width:0;flex:1;background:white;border:0!important;margin:0!important}
+#wc-home #wc-location{border:0!important;border-radius:6px!important;min-height:48px!important;height:auto!important;min-width:0!important;width:100%!important;color:#122c3e!important;box-shadow:none!important;font:16px/1.35 system-ui!important;padding:8px 4px 8px 38px!important;background:white!important}
+#wc-home #wc-location::placeholder{color:#50646d;opacity:1}
+#wc-home #loc .wc-location-icon{left:10px!important}
+#wc-home #loc .btn{padding:10px clamp(14px,1.6vw,24px)!important;margin:0!important;background:var(--winter-berry)!important;box-shadow:none!important;color:white!important;border:none!important;border-radius:7px!important;white-space:nowrap!important;min-height:48px!important;min-width:0!important;width:auto!important;flex:none!important;font:700 16px/1.25 system-ui!important;text-transform:none!important;letter-spacing:0!important}
+#wc-home #loc .btn:hover{background:#701321!important}
+#wc-home .winter-actions{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between;align-items:center;margin:3px 0 0}
+#wc-home .winter-actions :is(a,button),#wc-home .winter-search noscript a{min-height:44px!important;display:inline-flex!important;align-items:center!important;color:#fff!important;font:600 14px/1.35 system-ui!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;text-decoration:underline!important;text-underline-offset:4px!important}
+#wc-home .winter-search .status{min-height:0!important;padding:0!important;margin:0!important;font:14px/1.5 system-ui!important;color:white!important}
+#wc-home .winter-search .status:empty{display:none!important}
+#wc-home .winter-search .status .error{color:#ffdda4!important}
+#wc-home .place-toolbar{margin:10px 0 0;background:#fff!important;color:#143342!important;padding:10px 12px;border-radius:8px}
+#wc-home .place-toolbar button{min-height:44px}
+
+/* A map with one labeled point, plus a full-name comparison list. */
+#wc-odds-map{padding:clamp(24px,3vw,42px) 0 0;scroll-margin-top:12px}
+#wc-home .winter-map-heading,#wc-home .winter-map-notes{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+#wc-home .winter-map-heading{margin-bottom:18px}
+#wc-home :is(.winter-map-heading,.winter-more) h2{margin:0!important;max-width:none!important;color:var(--winter-ink)!important;font:normal clamp(28px,3vw,40px)/1.12 Georgia,serif!important;letter-spacing:-.035em!important;text-wrap:balance}
+#wc-home .winter-map-heading p,#wc-home .winter-map-notes p{color:var(--winter-muted);margin:6px 0 0;line-height:1.45}
+#wc-home :is(.winter-map-heading,.winter-map-notes,#wc-selection) a{display:inline-flex;align-items:center;min-height:44px;font:650 15px/1.4 system-ui;color:var(--winter-pine);text-underline-offset:4px}
+#wc-plot{display:grid;grid-template-columns:1fr;align-items:start;gap:24px clamp(18px,3vw,44px)}
+#wc-plot:has(.winter-list.initialized){grid-template-columns:minmax(0,1.5fr) minmax(354px,1fr)}
+#wc-plot .winter-atlas{border-radius:16px;background:linear-gradient(155deg,#f2f9fa,#e4eff1);border:1px solid #c7d8dc;overflow:hidden}
+#wc-geography{position:relative;isolation:isolate;margin:6px 6px 0;scroll-margin-top:74px}
+#wc-geography svg{display:block;width:100%;height:auto;overflow:visible}
+#wc-geography path{fill:#b9d1d6;stroke:#f3fafa}
+#wc-geography circle{stroke-width:2px;vector-effect:non-scaling-stroke;stroke:#fff;cursor:pointer}
+#wc-geography #wc-my-point{stroke-width:3px;filter:drop-shadow(0 2px 3px #09304159)}
+#wc-plot{--low:#558696;--middle:#116367;--high:#0a3047;--missing:#869399}
+#wc-sites circle{fill:var(--missing)}
+#wc-sites [data-band="low"]{fill:var(--low)}
+#wc-sites [data-band="middle"]{fill:var(--middle)}
+#wc-sites [data-band="high"]{fill:var(--high)}
+#wc-sites [data-band="missing"]{fill:white;stroke:var(--missing)}
+#wc-sites circle:hover{stroke:var(--winter-berry)}
+#wc-pin-label{position:absolute;z-index:1;pointer-events:none;background:var(--winter-berry);border-radius:6px;padding:6px 11px;font:700 clamp(12px,1.2vw,15px)/1.3 system-ui;color:white;box-shadow:0 3px 7px #06203626;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:58%;translate:-50% calc(-100% - 16px)}
+#wc-pin-label.below{translate:-50% 16px}
+#wc-pin-label.east{margin-left:10px;translate:-100% calc(-100% - 16px)}
+#wc-pin-label.west{margin-left:-10px;translate:0 calc(-100% - 16px)}
+#wc-pin-label.east.below{translate:-100% 16px}
+#wc-pin-label.west.below{translate:0 16px}
+#wc-home .winter-key{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:4px 10px 16px;font:550 13px/1.4 system-ui;color:#294854}
+#wc-home .winter-key i{width:10px;height:10px;display:inline-block;margin-right:6px;background:var(--low);border-radius:50%}
+#wc-home .winter-key span:nth-child(2) i{background:var(--middle)}
+#wc-home .winter-key span:last-child i{background:var(--high)}
+#wc-neighbors{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;background:white;font-size:14px}
+#wc-neighbors button{background:white;border:1px solid #a3b9bf;min-height:44px;border-radius:6px;color:var(--winter-ink);padding:6px 10px;font:600 14px/1.3 system-ui;cursor:pointer}
+#wc-selection{background:white;border-top:1px solid #cfdddd;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:16px 20px;color:var(--winter-ink)}
+#wc-picked{font:600 clamp(20px,1.7vw,24px)/1.3 Georgia,serif}
+#wc-comparison{grid-column:1;margin:4px 0;font-size:15px}
+#wc-as-of{grid-column:1/-1;color:var(--winter-muted);font-size:13px}
+#wc-guide{grid-column:2;grid-row:1/3}
+#wc-home .winter-list{min-width:0}
+#wc-home .winter-columns{display:none}
+#wc-home .initialized .winter-columns{display:flex;font:700 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:.09em;color:var(--winter-muted);padding:0 0 9px 12px;border-bottom:1px solid #b7c9c8}
+.winter-columns span:first-child{flex:1}
+.winter-columns span:last-child{margin-left:14px}
+#wc-home .wc-nat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#wc-home .wc-nat-grid .wc-nat-city{display:flex;align-items:center;min-height:44px;justify-content:center;text-decoration:underline;border:0;background:transparent;box-shadow:none;color:var(--winter-pine);padding:4px}
+#wc-home .initialized .wc-nat-grid{display:block}
+#wc-home .wc-nat-grid>div{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid var(--winter-rule)}
+#wc-home .initialized .wc-nat-city{width:44px!important;font:500 21px/1 system-ui;text-decoration:none;border-radius:5px}
+#wc-home .wc-nat-grid>div button{display:grid;grid-template-columns:minmax(135px,1.6fr) 1fr 45px;align-items:center;gap:10px;color:var(--winter-ink);min-width:0;width:100%;min-height:44px;background:transparent;text-align:left;font:560 15px/1.35 system-ui;border:0;border-left:3px solid transparent;cursor:pointer;padding:5px 10px}
+#wc-home .wc-nat-grid>div button strong{text-align:right;font-variant-numeric:tabular-nums}
+#wc-home .wc-nat-grid button i{height:7px;border-radius:8px;background:linear-gradient(to right,var(--bar,var(--middle)) var(--odds,0%),#e2e9e6 var(--odds,0%))}
+#wc-home .wc-nat-grid button[data-band="high"]{--bar:var(--high)}
+#wc-home .wc-nat-grid button[data-band="low"]{--bar:var(--low)}
+#wc-home .wc-nat-grid :is(a,button):hover{background:#e6efec}
+#wc-home .wc-nat-grid button[aria-pressed=true]{background:#f7e8e4;color:#7c1929;border-left-color:var(--winter-berry);--bar:var(--winter-berry)}
+#wc-home .winter-map-notes{font-size:14px;padding:8px 0}
+#wc-home .winter-notes{border-block:1px solid #cddbd9;padding:12px 2px;color:var(--winter-ink);margin:6px 0 0}
+#wc-home .winter-notes summary{min-height:44px;cursor:pointer;line-height:2.55}
+#wc-home .winter-notes h2{display:inline;font:650 17px/1.45 system-ui;color:inherit;margin:0;letter-spacing:-.015em}
+#wc-home .winter-notes p{font-size:16px;max-width:76ch;line-height:1.55}
+#wc-home .winter-more{padding:32px 0}
+#wc-home .winter-more h2{font-size:30px!important}
+#wc-home .winter-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:10px}
+#wc-home .winter-guide{padding:15px 0;color:var(--winter-ink);text-decoration:none;border-bottom:1px solid var(--winter-rule)}
+#wc-home .winter-guide h3{color:var(--winter-pine)!important;font:650 17px/1.35 system-ui!important;margin:0 0 6px!important;text-decoration:underline;text-underline-offset:4px}
+#wc-home .winter-guide p{color:var(--winter-muted);font-size:15px;margin:0}
+@media(max-width:1050px){
+  #wc-plot:has(.winter-list.initialized){grid-template-columns:minmax(0,1.35fr) minmax(325px,1fr)}
+  #wc-selection{display:block;padding:16px 18px 6px}
+  #wc-selection :is(strong,span,small){display:block}
+  #wc-home .wc-nat-grid>div button{padding:5px 6px;gap:6px}
+}
+@media(max-width:859px){
+  #wc-home .winter-intro,#wc-home .winter-search{width:min(74%,500px)}
+  #wc-plot:has(.winter-list.initialized){grid-template-columns:1fr;gap:18px}
+  #wc-plot .winter-atlas{width:100%}
+  #wc-home .winter-guides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wc-home .winter-scene .wc-hero-media:after{background:linear-gradient(90deg,#061e32 0%,#061e32d6 50%,#061e320d 100%)}
+}
+@media(max-width:620px){
+  #wc-home .winter-scene{padding:28px 0 9px}
+  #wc-home .winter-intro,#wc-home .winter-search{width:100%}
+  #wc-home .winter-scene .wc-hero-media img{object-position:76% 40%!important}
+  #wc-home .winter-scene .wc-hero-media:after{background:linear-gradient(0deg,#061e32 0%,#061e32ee 29%,#061e3266 75%,#061e3222),linear-gradient(90deg,#031b30ea,#031b308a 55%,#061e3214)}
+  #wc-home .winter-intro h1{font-size:clamp(34px,9.8vw,44px)!important;margin:12px 0!important}
+  #wc-home .winter-intro .lede{margin:0 0 16px!important;max-width:34ch!important}
+  #wc-home #loc .btn{font-size:14px!important;padding:9px 12px!important}
+  #wc-home #loc .wc-arrow-icon,#wc-home #loc .wc-location-icon{display:none!important}
+  #wc-home #wc-location{padding:8px!important}
+  #wc-home .winter-actions{gap:8px}
+  #wc-home .winter-actions :is(a,button){font-size:14px!important}
+  #wc-home .winter-map-heading{margin-bottom:8px}
+  #wc-home .winter-map-heading p{font-size:15px}
+  #wc-home .winter-key{gap:5px 10px;font-size:12px;padding:4px 3px 10px}
+  #wc-home .winter-key i{width:8px;height:8px;margin-right:4px}
+  #wc-home .winter-guides{grid-template-columns:1fr}
+  #wc-home .winter-map-notes{gap:2px}
+  #wc-home .winter-notes summary{line-height:1.45}
+  #wc-home .winter-guide p{font-size:14px}
+  #wc-home .winter-guide{padding:12px 0}
+}
+@media(max-width:370px){
+  #wc-home .wc-nat-grid>div button{grid-template-columns:minmax(112px,1fr) 40px 40px;font-size:14px}
+  #wc-home #wc-location::placeholder{font-size:14px}
+  #wc-home .winter-key{font-size:11px}
+}
+
+/* Local result. Only reserve space for evidence and charts when in use. */
+#wc-home #result{scroll-margin-top:0!important;margin:20px 0 0!important;padding:0!important}
+#wc-home .wc-result-card{
+  padding:clamp(18px,3vw,34px)!important;border-radius:16px!important;
+  background:linear-gradient(112deg,#082941,#0b403b)!important;
+  border:none!important;color:#fffaf0!important;box-shadow:none!important
+}
+#wc-home :is(.wc-result-card,.wc-probability-pane,.wc-story-pane)::before,
+#wc-home :is(.wc-result-card,.wc-probability-pane,.wc-story-pane)::after{display:none!important}
+#wc-home .winter-place,#wc-home .winter-result-actions{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+#wc-home #result-location{font:normal clamp(29px,3.5vw,46px)/1.1 Georgia,serif!important;letter-spacing:-.035em!important;color:#fffaf0!important;margin:0!important;overflow-wrap:anywhere}
+#wc-home #updated{color:#d1e5e6;font:14px/1.5 system-ui}
+#wc-home .winter-outlook{display:grid;grid-template-columns:minmax(245px,37%) 1fr;align-items:center;gap:clamp(20px,4vw,60px);margin:20px 0}
+#wc-home :is(.wc-probability-pane,.wc-story-pane){padding:0!important;margin:0!important;display:block!important;min-height:0!important;background:none!important;border:0!important;min-width:0!important}
+#wc-home #probability{display:block;letter-spacing:-.055em;color:#ffda8c;font:normal clamp(68px,6.7vw,88px)/1 Georgia,serif}
+#wc-home .wc-probability-pane span{display:block;font-weight:600}
+#wc-home #wc-local-summary{font-size:15px;color:#d1e5e6;margin-top:4px}
+#wc-home .wc-story-pane p{margin:0!important;color:#fffaf0;font:16px/1.45 system-ui}
+#wc-home #answer{font:normal clamp(24px,2.2vw,32px)/1.15 Georgia,serif;letter-spacing:-.02em}
+#wc-home .wc-story-pane p+p{margin-top:10px!important}
+#wc-home #trend-summary{color:#ffda8c;font-size:15px}
+#wc-home .winter-result-actions{padding-top:12px;border-top:1px solid #ffffff42;justify-content:flex-end;font:600 15px/1.4 system-ui}
+#wc-home #data-status{margin-right:auto;color:#d1e5e6}
+#wc-home .winter-result-actions a,#wc-home #share-result{color:#fff!important;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;font:inherit}
+#wc-home #share-result{background:transparent!important;border:1px solid #acc9c8;border-radius:8px;cursor:pointer;padding:6px 12px}
+#wc-home #share-result:hover{background:#ffffff1c!important}
+#wc-home #share-status:empty{display:none}
+#wc-home #share-status:not(:empty){flex-basis:100%;color:white}
+#wc-home .wc-trend-standalone:has(#trend-chart-wrap[hidden]){display:none!important}
+#wc-home .wc-deep-dive{color:var(--winter-ink)!important;background:transparent!important;margin:10px 0 0!important}
+#wc-home .wc-deep-dive>summary{color:var(--winter-pine)!important;gap:12px;align-items:center}
+#wc-home .winter-chevron{height:11px;width:11px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 4px}
+#wc-home .wc-deep-dive[open] .winter-chevron{transform:rotate(225deg)}
+#wc-home .winter-quality{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:16px 0}
+#wc-home .winter-quality p{margin:5px 0 0;font:15px/1.45 system-ui}
+#wc-home .wc-analysis-grid{display:block!important}
+#wc-home .wc-drivers{margin:16px 0}
+#wc-home .wc-driver-grid{display:block!important}
+#wc-home .wc-driver{display:grid!important;grid-template-columns:20% 22% 1fr!important;align-items:center;min-height:0!important;gap:14px!important;border-width:0 0 1px!important;border-radius:0!important;padding:14px 0!important}
+#wc-home .wc-driver::before{display:none!important}
+#wc-home .wc-driver :is(span,strong,p){margin:0!important;padding:0!important}
+#wc-home .wc-driver p{font:15px/1.45 system-ui}
+#wc-home #wc-map-return[hidden],#wc-home .winter-actions button[hidden]{display:none!important}
+@media(max-width:740px){
+  #wc-home .winter-outlook,#wc-home .winter-quality{grid-template-columns:1fr;gap:16px;margin:12px 0 16px}
+  #wc-home .winter-result-actions{justify-content:space-between;column-gap:6px;font-size:14px}
+  #wc-home #data-status{flex-basis:100%;font-size:14px}
+  #wc-home .wc-driver{grid-template-columns:1fr!important;gap:5px!important}
+}
+#wc-home .wc-deep-dive :is(.wc-comparison,.wc-drivers,.wc-evidence) h3{
+  color:var(--winter-ink)!important;letter-spacing:-.02em!important;
+  font:normal clamp(22px,2vw,28px)/1.15 Georgia,serif!important;text-transform:none!important
+}
+#wc-home .wc-comparison-card small,#wc-home .wc-driver p{font:15px/1.45 system-ui!important;color:#334e58!important}
+#wc-home .wc-driver span{font:600 15px/1.35 system-ui!important;letter-spacing:0!important;text-transform:none!important;color:var(--winter-ink)!important}
+#wc-home .wc-driver strong{font:600 15px/1.35 system-ui!important}
+#wc-home .wc-driver>*{text-align:left!important}
+#wc-home #wc-neighbors[hidden]{display:none!important}
+#wc-home #result-location:focus-visible{outline:2px solid #ffda8c;outline-offset:5px;border-radius:3px}
