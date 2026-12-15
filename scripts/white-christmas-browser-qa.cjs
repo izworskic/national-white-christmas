@@ -97,6 +97,43 @@ try {
         assert.match(await page.locator('#wc-question-answer-heading').innerText(),/snowfall/i);
       });
     }
+    if ([360,390,1280].includes(width)) {
+      await check(width+'px current odds map, zero, missing data and ZIP round trip', async()=>{
+        let count=0;
+        const season=Number(fs.readFileSync(path.join(__dirname,'../public/national-tools/white-christmas/index.html'),'utf8').match(/<h1>White Christmas Calculator (\d{4})/)[1]);
+        const place={latitude:43.59,longitude:-83.89,stateCode:"MI",place:"Bay City",query:"48706"};
+        await page.route('**/api/national-geocode?*',r=>r.fulfill({json:place}));
+        await page.route('**/api/national-white-christmas?*',r=>{
+          count++;
+          const lat=new URL(r.request().url()).searchParams.get("lat");
+          if(lat==="42.332")return r.abort();
+          return r.fulfill({json:{target_date:season+"-12-25",retrieved_at:new Date().toISOString(),
+            estimate:{probability:lat==="43.59"?45:0,days_until:10,factors:[]},
+            climatology:{history:{probability:33}},sources:[]}});
+        });
+        await page.goto(root+'/national-tools/white-christmas/');
+        const buttons=page.locator('#wc-plot button');
+        assert.equal(await buttons.count(),12);
+        await page.locator('#wc-plot button[aria-label*="unavailable"]').waitFor({timeout:4000});
+        assert.equal(count,12);
+        const boxes=await buttons.evaluateAll(all=>all.map(b=>b.getBoundingClientRect().toJSON()));
+        for(const [i,a] of boxes.entries()){
+          assert.ok(a.width>=44&&a.height>=44);
+          for(const b of boxes.slice(i+1))assert.ok(a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom);
+        }
+        await buttons.nth(1).click();
+        assert.match(await page.locator('#wc-picked').innerText(),/Boston.*unavailable/);
+        await page.fill('#wc-location','48706');
+        await page.press('#wc-location','Enter');
+        await page.locator('#wc-my-point[visibility=visible]').waitFor({state:'attached',timeout:4000});
+        assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
+        await buttons.first().press('Enter');
+        assert.match(await page.locator('#wc-picked').innerText(),/New York.*0%/);
+        await page.locator('#wc-map-return').click();
+        assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
+        assert.equal(count,13);
+      });
+    }
     await context.close();
   }
   await check('map embed network failure leaves official links',async()=>{

@@ -2303,3 +2303,30 @@
 .wc-mi-decision:hover,.wc-mi-decision:focus-visible{background:#f0f4ee}
 .wc-mi-decision:focus-visible{outline:3px solid #a66e26;outline-offset:3px}
 @media(max-width:620px){.wc-mi-decisions{grid-template-columns:1fr}.wc-michigan-guide .wc-support-hero{min-height:0}.wc-michigan-guide .wc-support-hero .wrap{padding-top:1rem;padding-bottom:1rem}}
+
+/* Local lookup and the current-year point map share one set of estimates. */
+body.wc-calculator .wc-open-map,#wc-odds-map a{display:inline-block;padding:.7rem 0;font:700 .92rem/1.35 system-ui;color:#8b1c26!important;text-decoration:underline;text-underline-offset:3px}
+#wc-local-summary{font:600 1rem/1.5 system-ui;margin-top:.6rem}
+#wc-odds-map{max-width:780px;margin:0 auto 2rem;scroll-margin-top:1rem;text-align:left;color:#143546}
+#wc-odds-map p{margin:.35rem 0;max-width:66ch;color:#344d5b;font:1rem/1.5 system-ui}
+#wc-odds-map p a{display:inline;padding:0;font:inherit}
+#wc-plot{position:relative;aspect-ratio:1000/780;background:#eff7fa;border:1px solid #c6dede;border-radius:12px 12px 0 0}
+#wc-plot svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+#wc-plot button{position:absolute;transform:translate(-50%,-50%);min-width:44px;width:15%;max-width:76px;min-height:44px;padding:3px 0;border:1px solid #42657b;border-radius:8px;cursor:pointer;font:700 clamp(10px,2.5vw,13px)/1.2 system-ui;text-align:center;background:white;color:#18415a;letter-spacing:.03em;box-shadow:0 2px 4px #13334b21}
+#wc-plot button strong{display:block;font:800 clamp(13px,3.2vw,18px)/1.2 system-ui;color:inherit}
+#wc-plot button[data-odds="middle"]{background:#b4e0e6;color:#10334a}
+#wc-plot button[data-odds="higher"]{background:#144a64;color:white}
+#wc-plot button[aria-pressed="true"]{outline:3px solid #a21e2e;outline-offset:1px}
+#wc-plot button:focus-visible{outline:4px dashed #982000;outline-offset:3px}
+#wc-selection{background:white;border:1px solid #c6dede;border-top:3px solid #8b1c26;border-radius:0 0 12px 12px;padding:14px 16px 4px;font:1rem/1.5 system-ui}
+#wc-selection strong,#wc-selection span{display:block}
+#wc-selection span,#wc-odds-map .wc-map-note{font-size:.88rem}
+#wc-selection a[hidden]{display:none}
+@media(max-width:760px){
+  body.wc-calculator .wc-hero:after{display:none!important}
+  body.wc-calculator .wc-hero-inner{width:100%!important;max-width:none!important;padding:clamp(126px,32vw,180px) 18px 3rem!important}
+  body.wc-calculator .wc-hero-copy{width:100%!important;max-width:none!important}
+  body.wc-calculator .wc-hero h1{width:auto!important;max-width:none!important;font-size:clamp(1.9rem,8.8vw,2.6rem)!important;line-height:1.04!important;text-wrap:balance}
+  body.wc-calculator .wc-hero .lede{max-width:43ch!important;font-size:1rem!important;margin-top:.6rem!important}
+  body.wc-calculator .wc-hero-media{height:clamp(170px,45vw,228px)!important}
+}
