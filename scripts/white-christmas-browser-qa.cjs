@@ -54,7 +54,10 @@ try {
           const input=page.locator('#wc-location');
           assert.equal(await input.count(),1);
           const box=await input.boundingBox();
-          assert.ok(box&&box.width>130&&box.y<900,'Location field is not discoverable in first phone screen: '+JSON.stringify(box));
+          assert.ok(box&&box.width>130&&box.y<400,'Location field is not discoverable in first phone screen: '+JSON.stringify(box));
+          const headline=await page.locator('h1').evaluate(el=>el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
+          assert.ok(headline<=2.1, 'Calculator headline wrapped past two lines');
+          assert.ok((await page.locator('#wc-odds-map').boundingBox()).y<540,'Excess space above the comparison');
           assert.ok(await page.locator('#probability').count(),'Estimator result absent');
         }
         if (id==='atlas') {
@@ -97,43 +100,70 @@ try {
         assert.match(await page.locator('#wc-question-answer-heading').innerText(),/snowfall/i);
       });
     }
-    if ([360,390,1280].includes(width)) {
-      await check(width+'px current odds map, zero, missing data and ZIP round trip', async()=>{
-        let count=0;
-        const season=Number(fs.readFileSync(path.join(__dirname,'../public/national-tools/white-christmas/index.html'),'utf8').match(/<h1>White Christmas Calculator (\d{4})/)[1]);
-        const place={latitude:43.59,longitude:-83.89,stateCode:"MI",place:"Bay City",query:"48706"};
-        await page.route('**/api/national-geocode?*',r=>r.fulfill({json:place}));
-        await page.route('**/api/national-white-christmas?*',r=>{
-          count++;
-          const lat=new URL(r.request().url()).searchParams.get("lat");
-          if(lat==="42.332")return r.abort();
-          return r.fulfill({json:{target_date:season+"-12-25",retrieved_at:new Date().toISOString(),
-            estimate:{probability:lat==="43.59"?45:0,days_until:10,factors:[]},
-            climatology:{history:{probability:33}},sources:[]}});
-        });
-        await page.goto(root+'/national-tools/white-christmas/');
-        const buttons=page.locator('#wc-plot button');
-        assert.equal(await buttons.count(),12);
-        await page.locator('#wc-plot button[aria-label*="unavailable"]').waitFor({timeout:4000});
-        assert.equal(count,12);
-        const boxes=await buttons.evaluateAll(all=>all.map(b=>b.getBoundingClientRect().toJSON()));
-        for(const [i,a] of boxes.entries()){
-          assert.ok(a.width>=44&&a.height>=44);
-          for(const b of boxes.slice(i+1))assert.ok(a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom);
-        }
-        await buttons.nth(1).click();
-        assert.match(await page.locator('#wc-picked').innerText(),/Boston.*unavailable/);
-        await page.fill('#wc-location','48706');
-        await page.press('#wc-location','Enter');
-        await page.locator('#wc-my-point[visibility=visible]').waitFor({state:'attached',timeout:4000});
-        assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
-        await buttons.first().press('Enter');
-        assert.match(await page.locator('#wc-picked').innerText(),/New York.*0%/);
-        await page.locator('#wc-map-return').click();
-        assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
-        assert.equal(count,13);
+    await check(width+'px current odds map, zero, missing data and ZIP round trip', async()=>{
+      let count=0;
+      const season=Number(fs.readFileSync(path.join(__dirname,'../public/national-tools/white-christmas/index.html'),'utf8').match(/<h1>White Christmas Calculator (\d{4})/)[1]);
+      const place={latitude:43.59,longitude:-83.89,stateCode:"MI",place:"Bay City",query:"48706"};
+      await page.route('**/api/national-geocode?*',r=>r.fulfill({json:place}));
+      await page.route('**/api/national-white-christmas?*',r=>{
+        count++;
+        const lat=new URL(r.request().url()).searchParams.get("lat");
+        if(lat==="42.332")return r.abort();
+        return r.fulfill({json:{target_date:season+"-12-25",retrieved_at:new Date().toISOString(),
+          estimate:{probability:lat==="43.59"?45:0,days_until:10,factors:[]},
+          climatology:{history:{probability:33}},sources:[]}});
       });
-    }
+      await page.goto(root+'/national-tools/white-christmas/');
+      const buttons=page.locator('.wc-nat-grid button');
+      assert.equal(await buttons.count(),12);
+      await page.locator('#wc-plot button[aria-label*="unavailable"]').waitFor({timeout:4000});
+      assert.equal(count,12);
+      assert.equal(await page.locator('#wc-sites circle').count(),12);
+      assert.equal(await page.locator('#wc-geography text, #wc-geography line').count(),0);
+      assert.equal(await page.locator('#wc-pin-label:visible').count(),1);
+      assert.equal(await page.locator('.wc-nat-grid a').count(),12);
+      const boxes=await buttons.evaluateAll(all=>all.map(b=>b.getBoundingClientRect().toJSON()));
+      for(const [i,a] of boxes.entries()){
+        assert.ok(a.width>=44&&a.height>=44);
+        for(const b of boxes.slice(i+1))assert.ok(a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom);
+      }
+      // On a phone an imprecise tap in the Northeast can hit more than one city.
+      await page.locator('#wc-sites circle').first().scrollIntoViewIfNeeded();
+      const point=await page.locator('#wc-sites circle').first().boundingBox();
+      await page.mouse.click(point.x+point.width/2,point.y+point.height/2);
+      if(width<=390){
+        await page.locator('#wc-neighbors button').filter({hasText:'New York'}).click({timeout:2000});
+        assert.match(await page.locator('#wc-picked').innerText(),/New York.*0%/);
+      }
+      await buttons.nth(1).click();
+      assert.match(await page.locator('#wc-picked').innerText(),/Boston.*unavailable/);
+      await page.fill('#wc-location','48706');
+      await page.press('#wc-location','Enter');
+      await page.locator('#wc-my-point[data-local=true][visibility=visible]').waitFor({state:'attached',timeout:4000});
+      assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
+      assert.equal(await page.locator('#probability').textContent(),'45%');
+      assert.equal(await page.locator('.wc-trend-standalone').isVisible(),false,'An empty chart should take no space');
+      assert.ok((await page.locator('.wc-result-card').boundingBox()).height<650,'Excess space in local result');
+      assert.equal(await page.locator('.wc-deep-dive').getAttribute('open'),null);
+      await page.locator('.wc-deep-dive > summary').click();
+      assert.ok(await page.locator('#driver-grid').isVisible(),'Evidence panel must open');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded details overflow');
+      await page.locator('.wc-deep-dive > summary').click();
+      await buttons.first().press('Enter');
+      assert.match(await page.locator('#wc-picked').innerText(),/New York.*0%/);
+      await page.locator('#wc-map-return').click();
+      assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
+      assert.equal(count,13);
+      // A prior day's odds must bring back the chart.
+      await page.evaluate(()=>{
+        const key=Object.keys(localStorage).find(k=>k.startsWith('ci-white-christmas-trend-v1|'));
+        const at=new Date(Date.now()-86400000).toISOString();
+        localStorage.setItem(key, JSON.stringify([{at,day:at.slice(0,10),probability:40}]));
+      });
+      await page.press('#wc-location','Enter');
+      await page.locator('#trend-chart-wrap').waitFor({state:'visible',timeout:4000});
+      assert.match(await page.locator('#trend-summary').innerText(),/5 points/);
+    });
     await context.close();
   }
   await check('map embed network failure leaves official links',async()=>{
@@ -148,7 +178,7 @@ try {
   await check('no-JavaScript city/atlas/forecast content and fallback',async()=>{
     const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
     const page=await context.newPage();
-    for(const route of ['/white-christmas-probability-map/','/national-tools/white-christmas/cities/buffalo-ny/','/national-tools/white-christmas/forecast/']) {
+    for(const route of ['/national-tools/white-christmas/','/white-christmas-probability-map/','/national-tools/white-christmas/cities/buffalo-ny/','/national-tools/white-christmas/forecast/']) {
       await page.goto(root+route,{waitUntil:'domcontentloaded'});
       assert.ok(await page.locator('h1').isVisible(),route+' heading missing');
       assert.ok(await page.locator('main a[href^="/national-tools/white-christmas/"]').count(),route+' has no navigable path');
