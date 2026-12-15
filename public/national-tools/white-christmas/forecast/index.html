@@ -18,53 +18,79 @@
 <meta name="google-adsense-account" content="ca-pub-8222782620788075">
 
 <style>
-.wc-snow-question{background:#f8fbfc;border:1px solid #c8d9e2;border-radius:18px;padding:clamp(18px,3vw,30px);margin:0 0 22px}
-.wc-snow-question h2{margin:0 0 9px}
-.wc-snow-question>p{margin:0 0 13px;max-width:75ch}
-.wc-question-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 13px}
-.wc-question-tab{border:1px solid #527588;border-radius:10px;background:#fff;color:#193949;font:inherit;font-weight:700;padding:11px 15px;cursor:pointer;min-height:48px;text-align:left}
-.wc-question-tab[aria-pressed="true"]{color:#fff;background:#18495e;border-color:#18495e}
-.wc-question-tab:focus-visible{outline:3px solid #e3a840;outline-offset:3px}
-.wc-question-answer{background:#fff;border:1px solid #d7e3e7;border-radius:12px;padding:18px}
-.wc-question-answer h3{margin:9px 0 8px}
-.wc-question-answer p{margin:8px 0;max-width:75ch}
-.wc-question-status{display:inline-block;background:#f6e8c9;border-radius:100px;color:#603e12;font-weight:750;font-size:.8rem;padding:5px 10px}
-.wc-question-source{font-size:.88rem;color:#405d67}
-.wc-locator{scroll-margin-top:16px}.wc-locator:focus-within{outline:2px solid #5e8f92;outline-offset:6px}
+body.wc-forecast-decision .wc-support-hero{min-height:0}
+body.wc-forecast-decision .wc-support-hero .wrap{background:linear-gradient(90deg,#081c32b8,transparent)}
+body.wc-forecast-decision .wc-support-hero h1{max-width:17ch;margin-bottom:0;line-height:1.06}
+body.wc-forecast-decision .wc-support-main{padding-top:clamp(12px,2vw,24px)}
+.wc-forecast-decision .wc-locator{margin:0 auto 20px;padding:clamp(14px,2.5vw,28px);max-width:970px}
+.wc-forecast-decision .wc-locator h2{margin:0 0 12px;font-size:clamp(1.3rem,2.3vw,1.75rem)}
+.wc-locator [hidden]{display:none!important}
+.wc-question-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wc-question-tab{display:flex;align-items:center;justify-content:center;gap:10px;background:white;color:#164b42;border:1px solid #9aafa5;border-radius:10px;font:inherit;font-size:clamp(.94rem,1.6vw,1.08rem);font-weight:700;line-height:1.25;min-height:58px;padding:10px;cursor:pointer}
+.wc-question-tab svg{width:32px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wc-question-tab[aria-pressed=true]{background:#06483e;color:white;border-color:#06483e;box-shadow:inset 0 -3px #cd9b41}
+.wc-question-tab:focus-visible,.wc-locator a:focus-visible,.wc-locator summary:focus-visible{outline:3px solid #9b2d25;outline-offset:3px}
+.wc-question-answer{margin:16px 0;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:16px}
+.wc-date-tile{border-radius:9px;overflow:hidden;background:white;text-align:center;border:1px solid #d1bd98;box-shadow:0 3px 0 #efdfc5;width:70px}
+.wc-forecast-decision .wc-locator .wc-date-tile span{display:block;font:bold .83rem/1.9 system-ui;letter-spacing:.13em;color:#fff!important;background:#831d21}
+.wc-date-tile b{display:block;font:bold 2.25rem/1.3 Georgia,serif;color:#13423e}
+.wc-question-answer h3{font-size:clamp(1.17rem,2vw,1.6rem);margin:0 0 5px;line-height:1.14}
+.wc-forecast-decision .wc-question-answer p,.wc-forecast-decision #snow-local p{margin:0;font-size:1rem;line-height:1.45;max-width:68ch}
+.wc-forecast-decision .wc-locator form{margin:0;grid-template-columns:minmax(0,1fr) auto}
+.wc-forecast-decision .wc-locator .btn{max-width:none;padding:12px 20px}
+.wc-forecast-decision #snow-local:not(:empty){background:#fff;border-left:4px solid #146856;margin-top:14px;border-radius:4px;padding:14px;overflow-wrap:anywhere}
+#snow-local strong,#snow-local a{display:block;margin:4px 0}
+#snow-local a{color:#00564f;text-decoration:underline}
+.wc-forecast-decision .wc-locator details{margin-top:14px;font-size:.94rem}
+.wc-locator summary{color:#144e45;font-weight:700;cursor:pointer}
+@media(max-width:620px){
+ .wc-forecast-decision .wc-question-tab{flex-direction:column;gap:3px;padding:8px 3px}
+ .wc-question-tab svg{width:26px}
+ .wc-question-answer{gap:10px;align-items:start}
+ .wc-date-tile{width:54px}
+ .wc-date-tile b{font-size:1.85rem}
+ .wc-forecast-decision .wc-question-answer p{font-size:.94rem}
+}
 .wc-michigan-evidence{margin:18px 0 22px;padding:17px 20px;background:#edf4f7;border:1px solid #c8d9e2;border-radius:12px}.wc-michigan-evidence h3{margin:0 0 7px;font-size:1.12rem}.wc-michigan-evidence p{margin:0;max-width:75ch;line-height:1.6}.wc-michigan-evidence a{font-weight:700;text-underline-offset:3px}.wc-michigan-evidence a:focus-visible{outline:3px solid #e3a840;outline-offset:3px}
-.wc-question-handoff{margin-top:14px!important}
-@media(max-width:580px){.wc-question-tabs{display:grid;grid-template-columns:1fr}.wc-question-tab{width:100%}}
+
 </style>
 </head><body class="white-christmas-page wc-support-page wc-forecast-decision"><header class="site-head wc-masthead"><div class="wrap head-in"><a class="wc-tool-mark" href="/national-tools/white-christmas/"><span class="wc-tool-mark-icon" aria-hidden="true"></span><strong>White Christmas</strong></a><nav class="nav" aria-label="Primary"><a href="/national-tools/white-christmas/cities/">City guides</a><a href="/national-tools/white-christmas/regions/">U.S. regions</a><a href="/national-tools/">U.S. Outdoor Tools</a></nav></div></header>
-<main><section class="wc-support-hero"><picture class="wc-hero-media" aria-hidden="true"><img src="/assets/white-christmas-hero-final.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="eyebrow">Christmas 2026 U.S. weather outlook</div><h1>Will it snow on Christmas 2026 where you live?</h1><p>Enter your city or ZIP to see how often Christmas starts with at least 1 inch of snow on the ground. That is a White Christmas. It is not a claim that snow will fall on December 25. As Christmas approaches, actual snowpack and the short-range forecast add the next signals.</p></div></section>
+<main><section class="wc-support-hero"><picture class="wc-hero-media" aria-hidden="true"><img src="/assets/white-christmas-hero-final.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="eyebrow">Christmas 2026 U.S. weather outlook</div><h1>Will it snow on Christmas 2026 where you live?</h1></div></section>
 <section class="wc-support-main"><div class="wrap">
 
-<div class="wc-locator" aria-labelledby="local-odds-title">
-  <h2 id="local-odds-title">Check Christmas 2026 snow odds for your city</h2>
+<div class="wc-locator" aria-labelledby="wc-snow-question-title">
+<section class="wc-snow-question" aria-labelledby="wc-snow-question-title">
+  <h2 id="wc-snow-question-title">What do you want to check?</h2>
+  <div class="wc-question-tabs" role="group" aria-label="Choose your Christmas snow question" hidden>
+    <button class="wc-question-tab" type="button" data-snow-question="falling" aria-pressed="true">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M4 14l6-2-1-6m14 20-1-6 6-2M4 18l6 2-1 6M23 6l-1 6 6 2"/></svg>
+      Snow falling</button>
+    <button class="wc-question-tab" type="button" data-snow-question="cover" aria-pressed="false">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 24q6-5 14-1t14-1M3 29q7-4 13-1t13-1M6 21v-9h12v10M3 13l9-8 9 8M10 21v-5h4v5m8-2 4-9 4 9h-8m4 0v4"/></svg>
+      Snow on the ground</button>
+  </div>
+  <noscript><p>For falling snow, look for December 25 in the <a href="https://www.weather.gov/">local National Weather Service forecast</a> starting December 19. For snow already on the ground, use the calculator below.</p></noscript>
+  <div class="wc-question-answer" role="status" aria-live="polite" hidden>
+    <div class="wc-date-tile" aria-hidden="true"><span>DEC</span><b id="wc-check-day">19</b></div>
+    <div><span id="wc-question-status" class="wc-sr-only">Not forecastable yet</span>
+    <h3 id="wc-question-answer-heading">Christmas Day snowfall</h3>
+    <p id="wc-question-answer-detail"></p></div>
+  </div>
+</section>
   <form action="/national-tools/white-christmas/" method="get">
     <label class="wc-sr-only" for="forecast-location">U.S. city, state or ZIP</label>
-    <div class="wc-input-wrap"><span class="wc-location-icon" aria-hidden="true"></span><input id="forecast-location" name="q" autocomplete="postal-code" inputmode="search" aria-label="U.S. city, state or ZIP" placeholder="Enter city, state or ZIP code" required></div>
-    <button class="btn" type="submit">Check my local odds <span class="wc-arrow-icon" aria-hidden="true"></span></button>
+    <div class="wc-input-wrap"><span class="wc-location-icon" aria-hidden="true"></span><input id="forecast-location" name="q" maxlength="100" autocomplete="postal-code" inputmode="search" aria-label="U.S. city, state or ZIP" placeholder="Enter city, state or ZIP code" required></div>
+    <button class="btn" type="submit">Check my local odds</button>
   </form>
+  <div id="snow-local" role="status" aria-live="polite" aria-atomic="true"></div>
+  <details><summary>How are the two answers different?</summary>
+    <p>Fresh flakes falling on December 25 and snow already covering the ground are different questions. A snowy Christmas morning can follow a clear night.</p>
+    <p><strong>Evidence for your choice</strong> · <span id="wc-question-evidence">December 25 in the short-range forecast</span>.</p>
+    <h2 id="local-odds-title">Check Christmas 2026 snow odds for your city</h2>
+    <p>Enter your city or ZIP to see how often Christmas starts with at least 1 inch of snow on the ground. That is a White Christmas. It is not a claim that snow will fall on December 25. As Christmas approaches, actual snowpack and the short-range forecast add the next signals.</p>
   <div class="wc-locator-meta"><p>Your city opens in the live estimator, starting with 1991–2020 Christmas snow-depth history. It adds actual snowpack and short-range weather when those signals become meaningful. It does not invent a months-ahead Christmas Day snowfall forecast.</p><p><strong>Start with a U.S. city guide:</strong> <a href="/national-tools/white-christmas/cities/grand-rapids-mi/">Grand Rapids, MI</a> · <a href="/national-tools/white-christmas/cities/minneapolis-mn/">Minneapolis, MN</a> · <a href="/national-tools/white-christmas/cities/bend-or/">Bend, OR</a> · <a href="/national-tools/white-christmas/cities/oklahoma-city-ok/">Oklahoma City, OK</a> · <a href="/national-tools/white-christmas/cities/flagstaff-az/">Flagstaff, AZ</a>. These guides explain local snow history; none predicts a specific Christmas Day storm months ahead.</p></div>
+  </details>
 </div>
-
-
-<section class="wc-snow-question" aria-labelledby="wc-snow-question-title">
-  <h2 id="wc-snow-question-title">First, which Christmas snow question do you mean?</h2>
-  <p>Fresh flakes falling on December 25 and snow already covering the ground are different questions. Choose the one you want answered.</p>
-  <div class="wc-question-tabs" role="group" aria-label="Choose your Christmas snow question">
-    <button type="button" class="wc-question-tab" data-snow-question="falling" aria-pressed="true">Will snow fall on Christmas Day?</button>
-    <button type="button" class="wc-question-tab" data-snow-question="cover" aria-pressed="false">Will snow be on the ground?</button>
-  </div>
-  <div class="wc-question-answer" role="status" aria-live="polite">
-    <span class="wc-question-status" id="wc-question-status">Not forecastable yet</span>
-    <h3 id="wc-question-answer-heading">Christmas Day snowfall: too early for a reliable local forecast</h3>
-    <p id="wc-question-answer-detail">A storm on December 25 cannot be predicted reliably far in advance. Once Christmas enters the National Weather Service's short-range forecast window, a local snow-versus-rain forecast becomes useful. Until then, check your area's usual Christmas conditions without treating them as this year's snowfall forecast.</p>
-    <p class="wc-question-source">Evidence order: <strong id="wc-question-evidence">dated local forecast near Christmas → observed reports on the day</strong>. No national guess or invented percentage.</p>
-  </div>
-  <p class="wc-question-handoff"><a href="#local-odds-title">Check my location ↓</a> to see historical snow-cover odds, today's available evidence, and when a Christmas-week forecast can meaningfully replace the baseline.</p>
-</section>
 <div class="wc-support-callout wc-season-now" id="forecast-stage" data-wc-season-copy role="status" aria-live="polite"><strong>Christmas 2026 outlook:</strong> Check historical local snow-cover odds now. A reliable forecast of December 25 snowfall only becomes possible much closer to Christmas.</div>
 
 
@@ -108,41 +134,139 @@
 </div></section></main><footer class="footer"><div class="wrap">© 2026 · Built by <a href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a> · Historical odds, current snowpack and short-range forecasts stay separately labeled.</div></footer>
 <script src="/assets/white-christmas-season.js?v=20260925-growth1"></script>
 
+<script src="/assets/national-tools.js?v=20260902-placebar1" defer></script>
 <script>
 (()=>{
   const messages={
-    falling:{status:'Not forecastable yet',heading:'Christmas Day snowfall: too early for a reliable local forecast',detail:'A storm on December 25 cannot be predicted reliably far in advance. Once Christmas enters the National Weather Service’s short-range forecast window, a local snow-versus-rain forecast becomes useful. Until then, check your area’s usual Christmas conditions without treating them as this year’s snowfall forecast.',evidence:'dated local forecast near Christmas → observed reports on the day'},
-    cover:{status:'Historical baseline available',heading:'White Christmas: at least 1 inch on the ground',detail:'The local calculator reports how frequently at least 1 inch of snow covered the ground on December 25 in the 1991–2020 historical baseline. Existing snowpack and the Christmas-week weather forecast become useful closer to December 25. Historical odds are not the probability of snow falling on Christmas Day.',evidence:'1991–2020 snow-cover history → dated snowpack reports → Christmas-week NWS forecast'}
+    falling:{status:'Not forecastable yet',heading:'Christmas snowfall? It’s too early to tell.',detail:'Start checking December 19. Your local forecast only covers the next few days for now.',evidence:'National Weather Service forecasts for December 25'},
+    cover:{status:'Historical baseline available',heading:'White Christmas: at least 1 inch on the ground',detail:'Snow from an earlier storm counts. See your town’s historical odds and how this year’s weather changes the estimate.',evidence:'1991–2020 snow depth history, local observations and forecasts'}
   };
+  const el=id=>document.getElementById(id);
   const buttons=[...document.querySelectorAll('[data-snow-question]')];
-  if(!buttons.length)return;
-  const fields={status:document.getElementById('wc-question-status'),heading:document.getElementById('wc-question-answer-heading'),detail:document.getElementById('wc-question-answer-detail'),evidence:document.getElementById('wc-question-evidence')};
+  const input=el('forecast-location'), form=input?.form, out=el('snow-local');
+  let current='falling', sequence=0, controller, priorDay;
+  function season(){
+    const now=new Date(Date.now());
+    const year=now.getUTCFullYear()+(now.getTime()>Date.UTC(now.getUTCFullYear(),11,25,23,59,59,999)?1:0);
+    const days=(Date.UTC(year,11,25)-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/86400000;
+    return {days,year};
+  }
+  function clearResult(){
+    sequence++;
+    controller?.abort();
+    if(form){out.replaceChildren();form.querySelector('button').disabled=false;}
+  }
+  function record(action){
+    if(typeof window.gtag==='function')window.gtag('event','christmas_forecast',{question:current,action});
+  }
   function choose(which){
-    const selected={...messages[which]};if(!selected.heading)return;
-    const now=new Date(Date.now());const year=now.getUTCFullYear()+(now.getTime()>Date.UTC(now.getUTCFullYear(),11,25,23,59,59,999)?1:0);
-    const daysUntil=(Date.UTC(year,11,25)-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/86400000;
-    if(which==='falling'&&daysUntil===0){
-      selected.status='Christmas Day';
-      selected.heading='Christmas Day snowfall: check current local reports';
-      selected.detail='Check the current local National Weather Service forecast and observed snowfall reports. Snow falling today is different from snow already on the ground. A forecast is not a measurement.';
-    } else if(which==='falling'&&daysUntil>0&&daysUntil<=6){
-      selected.status='Check current NWS forecast';
-      selected.heading='Christmas Day snowfall: a local forecast can now help';
-      selected.detail='Christmas is inside the short-range forecast window. Enter your location, review the dated National Weather Service forecast for snowfall versus rain, and keep checking as conditions change. A forecast is not an observed snowfall report.';
+    const {days,year}=season(), key=year+'-'+days;
+    if(which!==current||key!==priorDay)clearResult();
+    current=which;priorDay=key;
+    const selected={...messages[which]};
+    if(which==='falling'&&days<=6){
+      selected.status=days?'Check current NWS forecast':'Christmas Day';
+      selected.heading=days?'Christmas snowfall is in forecast range':'Christmas Day snowfall';
+      selected.detail='Look for snow, rain or a mix in the dated National Weather Service forecast for December 25. Conditions can change.';
     }
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.snowQuestion===which));
-    fields.status.textContent=selected.status;
-    fields.heading.textContent=selected.heading;
-    fields.detail.textContent=selected.detail;
-    fields.evidence.textContent=selected.evidence;
+    el('wc-question-status').textContent=selected.status;
+    el('wc-question-answer-heading').textContent=selected.heading;
+    el('wc-question-answer-detail').textContent=selected.detail;
+    el('wc-question-evidence').textContent=selected.evidence;
+    if(form){
+      el('wc-check-day').textContent=which==='falling'&&days>6?'19':'25';
+      form.querySelector('button').textContent=which==='cover'?'Check snow cover odds':days>6?'Find my local forecast':'Check Christmas snowfall';
+    }
   }
-  let current=buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.snowQuestion||'falling';
-  for(const b of buttons)b.addEventListener('click',()=>{current=b.dataset.snowQuestion;choose(current);});
-  // Apply the date-dependent answer before any visitor interaction and on tab resume.
+  for(const b of buttons)b.addEventListener('click',()=>{choose(b.dataset.snowQuestion);record('select');});
   choose(current);
   window.addEventListener('pageshow',()=>choose(current));
   window.addEventListener('focus',()=>choose(current));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)choose(current);});
+  if(!form)return;
+  buttons[0].parentElement.hidden=false;
+  el('wc-question-status').closest('.wc-question-answer').hidden=false;
+
+  function add(tag,text,href){
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(href)node.href=href;
+    out.append(node);
+  }
+  function showForecast(data,year){
+    const f=data?.christmas_forecast;
+    const date=year+'-12-25';
+    const age=Date.now()-Date.parse(f?.updated_at);
+    // The feed can include Christmas Eve alone. Keep the local offset on each period.
+    const periods=f?.available===true && data.target_date===date && Array.isArray(f.periods)
+      ? f.periods.filter(p=>typeof p?.startTime==='string' &&
+          p.startTime.startsWith(date+'T') && Number.isFinite(Date.parse(p.startTime)) &&
+          typeof p.shortForecast==='string' && p.shortForecast.trim()) : [];
+    if(!periods.length || !(age>=0 && age<=6*3600000)){
+      add('p','A current December 25 forecast is unavailable here. Check the local NWS forecast below and try again later.');
+      record('unavailable');
+      return;
+    }
+    for(const p of periods){
+      const hour=Number(p.startTime.slice(11,13));
+      const time=(hour%12||12)+p.startTime.slice(13,16)+(hour<12?' AM':' PM');
+      add('p','From '+time+' local · '+p.shortForecast);
+    }
+    add('p','NWS forecast periods starting Dec 25 · updated '+new Date(f.updated_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}));
+    record('forecast_shown');
+  }
+  input.addEventListener('input',clearResult);
+  form.addEventListener('submit',async event=>{
+    const q=input.value.trim();
+    if(!q){event.preventDefault();input.focus();return;}
+    if(current==='cover'){record('cover_calculator');return;}
+    event.preventDefault();
+    clearResult();
+    const id=sequence, {days,year}=season();
+    form.querySelector('button').disabled=true;
+    const lookup=new AbortController();
+    controller=lookup;
+    const timer=setTimeout(()=>lookup.abort(),20000);
+    add('p','Finding your local forecast…');
+    record('lookup');
+    try{
+      const N=window.NationalTools;
+      const response=await fetch('/api/national-geocode?'+new URLSearchParams({q}),{signal:lookup.signal});
+      const loc=await N.readJsonResponse(response,'Location unavailable');
+      if(sequence!==id)return;
+      const lat=loc.latitude,lon=loc.longitude;
+      if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('Location unavailable');
+      const label=N.label(loc);
+      const nws='https://forecast.weather.gov/MapClick.php?'+new URLSearchParams({lat,lon});
+      const params=new URLSearchParams({lat,lon});
+      if(loc.stateCode)params.set('state',loc.stateCode);
+      out.replaceChildren();
+      add('strong',label+' · December 25, '+year);
+      if(days>6){
+        add('p','Start checking December 19. Your local forecast covers nearer days for now.');
+        record('outside_window');
+      }else{
+        add('p','Checking December 25 forecast periods…');
+        const data=await fetch('/api/national-white-christmas?'+params,{signal:lookup.signal})
+          .then(r=>r.ok?r.json():null).catch(()=>null);
+        if(sequence!==id)return;
+        out.lastChild.remove();
+        showForecast(data,year);
+      }
+      add('a','Local NWS forecast for '+label+' ↗',nws);
+      add('a','Check snow on the ground in '+label+' →',form.action+'?'+new URLSearchParams({q}));
+    }catch{
+      if(sequence!==id)return;
+      out.replaceChildren();
+      add('p','We couldn’t look up this place. Try a U.S. city and state or a five-digit ZIP.');
+      add('a','Find a forecast at weather.gov ↗','https://www.weather.gov/');
+      record('location_error');
+    }finally{
+      clearTimeout(timer);
+      if(sequence===id)form.querySelector('button').disabled=false;
+    }
+  });
 })();
 </script>
 </body></html>
