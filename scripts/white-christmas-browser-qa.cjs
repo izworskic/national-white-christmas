@@ -109,7 +109,7 @@ try {
         count++;
         const lat=new URL(r.request().url()).searchParams.get("lat");
         if(lat==="42.332")return r.abort();
-        return r.fulfill({json:{target_date:season+"-12-25",retrieved_at:new Date().toISOString(),
+        return r.fulfill({json:{target_date:season+"-12-25",retrieved_at:season+"-12-15T17:00:00Z",
           estimate:{probability:lat==="43.59"?45:0,days_until:10,factors:[]},
           climatology:{history:{probability:33}},sources:[]}});
       });
@@ -154,15 +154,37 @@ try {
       await page.locator('#wc-map-return').click();
       assert.match(await page.locator('#wc-picked').innerText(),/Bay City.*45%/);
       assert.equal(count,13);
-      // A prior day's odds must bring back the chart.
-      await page.evaluate(()=>{
-        const key=Object.keys(localStorage).find(k=>k.startsWith('ci-white-christmas-trend-v1|'));
-        const at=new Date(Date.now()-86400000).toISOString();
-        localStorage.setItem(key, JSON.stringify([{at,day:at.slice(0,10),probability:40}]));
-      });
-      await page.press('#wc-location','Enter');
-      await page.locator('#trend-chart-wrap').waitFor({state:'visible',timeout:4000});
-      assert.match(await page.locator('#trend-summary').innerText(),/5 points/);
+      // Compare real saved dates, including long gaps and same-day replacements.
+      const key=await page.evaluate(()=>Object.keys(localStorage).find(k=>k.startsWith('ci-white-christmas-trend-v1|')));
+      const visit=(day,probability)=>({day:season+'-'+day,at:season+'-'+day+'T15:00:00Z',probability});
+      const history=async rows=>{
+        await page.evaluate(([key,rows])=>localStorage.setItem(key,JSON.stringify(rows)),[key,rows]);
+        await page.press('#wc-location','Enter');
+        await page.locator('#trend-chart-wrap').waitFor({state:'visible',timeout:4000});
+      };
+      await history([visit('10-01',60)]);
+      assert.match(await page.locator('#trend-summary').innerText(),/Down 15 points since Oct 1/);
+      assert.equal(await page.locator('#odds-then').textContent(),'60%');
+      assert.equal(await page.locator('#odds-now').textContent(),'45%');
+      assert.equal(await page.locator('#odds-gap').textContent(),'75 days apart');
+      assert.equal(await page.locator('#odds-history-choices').isVisible(),false);
+      const panel=page.locator('#odds-history');
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Ornaments overflow');
+      const dateSize=await panel.locator('#odds-from').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+      assert.ok(dateSize>=(width>=768?18:12),'The saved date must stay legible inside the ornament');
+      await panel.screenshot({path:path.join(out,'ornaments-'+width+'.png'),animations:'disabled'});
+      await history([visit('10-01',0),visit('12-09',45),visit('12-10',40),visit('12-15',15)]);
+      await page.locator('#trend-list button').first().waitFor({state:'visible',timeout:4000});
+      assert.equal(await page.locator('#trend-list time').count(),4,'One entry per saved day');
+      assert.match(await page.locator('#trend-summary').innerText(),/Up 5 points/);
+      await page.locator('#trend-list button').first().press('Enter');
+      assert.equal(await page.locator('#odds-then').textContent(),'0%');
+      assert.equal(await page.locator('#odds-amount').textContent(),'45');
+      assert.equal(await page.locator('#trend-list [aria-pressed=true]').count(),1);
+      await page.locator('#trend-list button').nth(1).click();
+      assert.equal(await page.locator('#odds-direction').textContent(),'No change');
+      assert.equal(await page.locator('#odds-now').textContent(),'45%');
+      assert.equal(count,15,'Date selection must not fetch another forecast');
     });
     await context.close();
   }

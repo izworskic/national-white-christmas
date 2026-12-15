@@ -2471,7 +2471,6 @@
 #wc-home #share-result:hover{background:#ffffff1c!important}
 #wc-home #share-status:empty{display:none}
 #wc-home #share-status:not(:empty){flex-basis:100%;color:white}
-#wc-home .wc-trend-standalone:has(#trend-chart-wrap[hidden]){display:none!important}
 #wc-home .wc-deep-dive{color:var(--winter-ink)!important;background:transparent!important;margin:10px 0 0!important}
 #wc-home .wc-deep-dive>summary{color:var(--winter-pine)!important;gap:12px;align-items:center}
 #wc-home .winter-chevron{height:11px;width:11px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 4px}
@@ -2502,3 +2501,112 @@
 #wc-home .wc-driver>*{text-align:left!important}
 #wc-home #wc-neighbors[hidden]{display:none!important}
 #wc-home #result-location:focus-visible{outline:2px solid #ffda8c;outline-offset:5px;border-radius:3px}
+
+/* Saved Christmas odds. Text stays selectable and independent of the glass artwork. */
+#wc-home #odds-history{
+  --print:#103e37;--foil:#af7623;--berry:#921f36;
+  container-type:inline-size;
+  margin:16px 0 0!important;padding:0!important;overflow:hidden;
+  border:1px solid #d6bd87!important;border-radius:15px!important;
+  color:var(--print);background:#fffaed!important;
+}
+#wc-home #odds-history[hidden],#wc-home .wc-render-fallback #odds-history{display:none!important}
+.odds-art{position:absolute;pointer-events:none}
+#trend-chart{
+  display:grid;position:relative;isolation:isolate;text-align:center;
+  grid-template-areas:"early title latest" "early delta latest";
+  grid-template-columns:1fr minmax(0,1.45fr) 1fr;align-items:center;
+  padding:28px 8% 18px;
+  background:radial-gradient(ellipse at 50% 65%,#fffcf5 20%,#faf1da 100%);
+}
+#trend-chart::before{
+  content:"";position:absolute;inset:7px 7px 0;border:1px solid #c49a4c77;
+  border-bottom:none;border-radius:9px 9px 0 0;z-index:-1;
+}
+.odds-corner{position:absolute;left:0;top:0;width:min(18%,182px);height:auto;pointer-events:none}
+.odds-corner.right{left:auto;right:0;transform:scaleX(-1)}
+.odds-heading{grid-area:title;align-self:end;position:relative;min-width:0;overflow-wrap:anywhere}
+#odds-place{
+  display:flex;gap:10px;align-items:center;justify-content:center;color:var(--berry);
+  font:700 14px/1.3 system-ui;letter-spacing:.085em;text-transform:uppercase;
+}
+#odds-place::before,#odds-place::after{content:"";height:1px;width:28px;background:#b48739}
+#trend-chart-title{display:block;margin-top:5px;font:normal clamp(28px,3.1cqw,36px)/1.15 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.odds-bauble{
+  position:relative;width:min(100%,208px);justify-self:center;aspect-ratio:200/224;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  container-type:inline-size;
+}
+.odds-bauble.earlier{grid-area:early}
+.odds-bauble.latest{grid-area:latest}
+.odds-bauble::before{
+  content:"";position:absolute;bottom:98%;left:calc(50% - 1px);
+  width:2px;height:200%;background:linear-gradient(90deg,#a27330,#efc978);z-index:-1;
+}
+.odds-bauble svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(1px 5px 4px #6038172b)}
+.odds-bauble strong{
+  font:normal 33cqw/1 Georgia,serif;letter-spacing:-.058em;color:#fffcf3;
+  margin-top:15%;padding-right:3%;text-shadow:0 1px 2px #2a171450;
+}
+.odds-bauble strong.wide{font-size:27cqw}
+.odds-bauble time{margin-top:3%;font:650 max(12px,12cqw)/1.1 system-ui;color:#ffefc6;letter-spacing:.015em}
+.odds-difference{
+  grid-area:delta;align-self:start;display:flex;align-items:baseline;justify-content:center;
+  position:relative;gap:.22em;padding-top:8px;flex-wrap:wrap;
+  font:normal clamp(28px,3.7cqw,43px)/1.1 Georgia,serif;letter-spacing:-.04em;
+}
+#odds-amount{font-weight:normal;font-variant-numeric:lining-nums}
+.odds-difference svg{width:80px;height:32px;flex-basis:100%;margin-top:4px;color:var(--foil)}
+.odds-difference span:empty,.odds-difference strong:empty{display:none}
+#odds-history-choices{
+  background:#fffdf7;padding:16px clamp(13px,3cqw,32px) 8px;
+  margin:0 7px;border:1px solid #c49a4c77;border-bottom:0;
+}
+.odds-history-intro,.odds-note{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.odds-history-intro strong{font:normal 22px/1.2 Georgia,serif;letter-spacing:-.02em}
+.odds-history-intro span{font:500 14px/1.4 system-ui;color:#496159}
+#trend-list{display:grid;gap:2px 24px;margin:9px 0 0}
+#trend-list button,#trend-list .odds-last{
+  display:grid;grid-template-columns:4em minmax(0,1fr) 3em;align-items:center;gap:8px;
+  padding:6px 9px;min-width:0;min-height:44px;width:100%;background:transparent;
+  border:1px solid transparent;border-radius:8px;color:var(--print);cursor:pointer;
+  font:550 15px/1.2 system-ui;text-align:left;font-variant-numeric:tabular-nums;
+}
+#trend-list .odds-last{color:var(--berry);cursor:default}
+#trend-list strong{text-align:right}
+#trend-list button:hover{border-color:#b1c6be}
+#trend-list button[aria-pressed="true"]{background:#e3efe7;border-color:#528578}
+#trend-list .odds-track{display:block;background:#e5e9e3;height:9px;border-radius:9px;position:relative}
+.odds-track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#596b606b}
+.odds-track::after{content:"";height:100%;width:var(--chance);display:block;position:relative;border-radius:9px;background:#6c8b83}
+#trend-list [aria-pressed="true"] .odds-track::after{background:#075d52}
+.odds-last .odds-track::after{background:var(--berry)}
+#trend-list button:focus-visible{outline:3px solid var(--print)!important;outline-offset:1px!important}
+.odds-note{
+  position:relative;margin:0 7px 7px;padding:11px 18px;justify-content:center;
+  font:500 14px/1.35 system-ui;color:#475d52;border:1px solid #c49a4c77;border-radius:0 0 9px 9px;
+}
+#odds-gap::after{content:"✦";font:14px Georgia;margin-left:12px;color:var(--foil)}
+@container (min-width:600px){
+  #trend-list.many{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--half),auto)}
+}
+@container (max-width:699px){
+  #trend-chart{grid-template-areas:"title title title" "early delta latest";grid-template-columns:1fr .7fr 1fr;padding:20px 4% 16px;row-gap:9px}
+  .odds-heading{width:58%;justify-self:center}
+  #odds-place{font-size:clamp(12px,3.6cqw,14px);letter-spacing:.06em;gap:7px}
+  #odds-place::before,#odds-place::after{width:17px}
+  #trend-chart-title{font-size:clamp(17px,6.1cqw,30px);margin-top:3px}
+  .odds-corner{width:22%}
+  .odds-difference{flex-flow:column;gap:0;align-self:center;align-items:center;font:600 clamp(14px,4.1cqw,19px)/1.2 system-ui;letter-spacing:0;padding-top:13%}
+  #odds-amount{font:normal clamp(30px,10cqw,52px)/1.05 Georgia,serif;letter-spacing:-.04em}
+  .odds-difference svg{width:64%;height:auto;flex-basis:auto;margin-top:4%}
+  .odds-note{font-size:13px;padding:10px 4px;gap:4px 7px}
+  #odds-gap::after{margin-left:7px}
+  .odds-history-intro{display:block}
+  .odds-history-intro strong{display:block;font-size:19px}
+}
+@container (max-width:334px){
+  .odds-note{flex-direction:column;align-items:center;gap:1px}
+  #odds-gap::after{content:none}
+  #trend-chart{padding-inline:3%;grid-template-columns:1fr .64fr 1fr}
+}
