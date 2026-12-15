@@ -100,6 +100,41 @@ try {
         assert.match(await page.locator('#wc-question-answer-heading').innerText(),/snowfall/i);
       });
     }
+    await check(width+'px local snowfall keeps Dec 24, stale data and cover estimates separate',async()=>{
+      const forecast=await context.newPage();
+      try{
+        await forecast.clock.setFixedTime(new Date('2026-12-22T14:00:00Z'));
+        await forecast.route('**/api/national-geocode?*',r=>r.fulfill({json:{latitude:43.59,longitude:-83.89,place:'Bay City',stateCode:'MI'}}));
+        const eve={startTime:'2026-12-24T18:00:00-05:00',shortForecast:'Rain on the eve'};
+        const day={startTime:'2026-12-25T06:00:00-05:00',shortForecast:'Chance of snow',precip_probability:60};
+        let periods=[eve], updated_at='2026-12-22T13:45:00Z';
+        await forecast.route('**/api/national-white-christmas?*',r=>r.fulfill({json:{
+          target_date:'2026-12-25',estimate:{probability:91},christmas_forecast:{available:true,periods,updated_at}
+        }}));
+        await forecast.goto(root+'/national-tools/white-christmas/forecast/',{waitUntil:'domcontentloaded'});
+        const field=forecast.locator('#forecast-location'), submit=forecast.locator('.wc-locator button[type=submit]');
+        const first=await forecast.locator('[data-snow-question=cover]').boundingBox();
+        assert.ok(first.y<(await field.boundingBox()).y && (await submit.boundingBox()).y<730);
+        await field.fill('48706');
+        async function checkDate(expected){
+          await submit.click();
+          await forecast.locator('#snow-local a').first().waitFor({timeout:5000});
+          const text=await forecast.locator('#snow-local').innerText();
+          assert.match(text,expected);
+          assert.doesNotMatch(text,/Rain on the eve|%/);
+          assert.match(text,/Bay City/);
+        }
+        await checkDate(/unavailable/);
+        periods=[eve,day];
+        await checkDate(/6:00 AM local · Chance of snow/);
+        updated_at='2026-12-21T13:45:00Z';
+        await checkDate(/unavailable/);
+        await forecast.locator('[data-snow-question=cover]').click();
+        assert.equal(await field.inputValue(),'48706');
+        assert.equal(await forecast.locator('#snow-local').innerText(),'');
+        assert.match(await submit.innerText(),/cover odds/i);
+      }finally{await forecast.close();}
+    });
     await check(width+'px current odds map, zero, missing data and ZIP round trip', async()=>{
       let count=0;
       const season=Number(fs.readFileSync(path.join(__dirname,'../public/national-tools/white-christmas/index.html'),'utf8').match(/<h1>White Christmas Calculator (\d{4})/)[1]);
