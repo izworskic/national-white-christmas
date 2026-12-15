@@ -87,9 +87,10 @@
   <input id="mi-place" name="q" placeholder="City, MI or ZIP code" required pattern=".*\S.*" maxlength="100">
   <button type="submit">Check odds</button>
 </form>
+<p class="mi-note"><a href="/michigan-snow-depth/">Compare Michigan snow depths on the station map →</a></p>
 <details class="mi-method"><summary>What could change the odds?</summary>
 <p>The usual chance comes from nearby 1991–2020 Christmas observations. This year’s estimate can also use NOAA’s December outlook, measured snow cover and weather models as the holiday approaches. Snow can melt before Christmas. In the final week, check the local NWS forecast.</p>
-<p>Depth is a preliminary NOAA/NOHRSC station reading within 25 miles and 48 hours. The date is local to Michigan. A missing reading does not mean bare ground. <a href="/michigan-snow-totals/">Check recent Michigan snowfall</a>.</p></details>
+<p>The depth column shows today’s closest ACIS reading within 25 miles when available. Otherwise it shows a dated NOAA/NOHRSC reading within 25 miles and 48 hours. These observations give local context. The Christmas estimate has its own inputs and may use a different station or reporting time. A missing reading does not mean bare ground. <a href="/michigan-snow-totals/">Check recent Michigan snowfall</a>.</p></details>
 </div></section>
 <section class="section"><div class="wrap">
 <nav class="wc-mi-decisions" aria-label="Choose your Michigan Christmas snow question"><a class="wc-mi-decision" href="/national-tools/white-christmas/?q=Bay%20City%2C%20MI"><strong>Will my Michigan town have snow?</strong><span>Start with Bay City or enter another city or ZIP in the local calculator.</span></a><a class="wc-mi-decision" href="/michigan-white-christmas-escapes/"><strong>Where could we find a snowier Christmas?</strong><span>Compare Michigan holiday destinations and alternatives when snow is scarce.</span></a></nav>
@@ -124,6 +125,44 @@
   document.getElementById("mi-year").textContent=year+" odds";
   const summary=document.getElementById("mi-summary");
   summary.textContent="Checking six Michigan cities for December 25…";
+
+  // The public Michigan station endpoint supplies daily observations separately
+  // from the calculator. It must never alter model inputs or delay the odds.
+  async function dailyReadings(){
+    const control=new AbortController();
+    const timeout=setTimeout(()=>control.abort(),10000);
+    try{
+      const response=await fetch("/api/michigan-snow-depth",{signal:control.signal});
+      if(!response.ok)return null;
+      const packet=await response.json();
+      const michiganDate=new Date(now).toLocaleDateString("sv-SE",{timeZone:"America/Detroit"});
+      if(!recent(Date.parse(packet?.checked),3)||packet?.dates?.[1]!==michiganDate||!Array.isArray(packet.rows))return null;
+      return packet;
+    }catch{return null}
+    finally{clearTimeout(timeout)}
+  }
+  const readings=dailyReadings();
+  async function showDepth(card){
+    const packet=await readings;
+    if(!packet)return;
+    const rad=Math.PI/180;
+    const lat=Number(card.dataset.lat),lon=Number(card.dataset.lon);
+    let closest=null,miles=25;
+    for(const row of packet.rows){
+      const depth=row?.days?.[1]?.[0];
+      if(!Number.isFinite(row?.lat)||!Number.isFinite(row.lon)||row.lat<41.5||row.lat>48.5||
+        row.lon< -91||row.lon> -82||typeof row.name!=="string"||!row.name.trim()||
+        (depth!=="T"&&(!Number.isFinite(depth)||depth<0||depth>300)))continue;
+      const a=Math.sin((row.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(row.lat*rad)*Math.sin((row.lon-lon)*rad/2)**2;
+      const distance=7917.52*Math.asin(Math.sqrt(a));
+      if(distance<miles||(!closest&&distance===miles)){closest=row;miles=distance}
+    }
+    if(!closest)return;
+    const depth=closest.days[1][0], value=card.querySelector("[data-depth]");
+    value.textContent=depth==="T"?"Trace":depth+" in";
+    value.title=closest.name+" · "+miles.toFixed(1)+" mi away · ACIS daily depth";
+    card.querySelector("[data-observed]").textContent=local(packet.dates[1]+"T12:00:00Z",day);
+  }
 
   async function read(card){
     const el=s=>card.querySelector(s);
@@ -161,7 +200,7 @@
       pct.setAttribute("aria-label","Estimate unavailable right now");
       el("[data-observed]").textContent="Unavailable";
       return null;
-    }finally{clearTimeout(timer)}
+    }finally{clearTimeout(timer);showDepth(card)}
   }
 
   Promise.all(cards.map(read)).then(rows=>{
