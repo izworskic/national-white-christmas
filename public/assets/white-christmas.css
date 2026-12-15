@@ -2549,7 +2549,7 @@
   margin-top:15%;padding-right:3%;text-shadow:0 1px 2px #2a171450;
 }
 .odds-bauble strong.wide{font-size:27cqw}
-.odds-bauble time{margin-top:3%;font:650 12cqw/1.1 system-ui;color:#ffefc6;letter-spacing:.015em}
+.odds-bauble time{margin-top:3%;font:650 max(12px,12cqw)/1.1 system-ui;color:#ffefc6;letter-spacing:.015em}
 .odds-difference{
   grid-area:delta;align-self:start;display:flex;align-items:baseline;justify-content:center;
   position:relative;gap:.22em;padding-top:8px;flex-wrap:wrap;
@@ -2606,7 +2606,6 @@
   .odds-history-intro strong{display:block;font-size:19px}
 }
 @container (max-width:334px){
-  .odds-bauble time{font-size:12px}
   .odds-note{flex-direction:column;align-items:center;gap:1px}
   #odds-gap::after{content:none}
   #trend-chart{padding-inline:3%;grid-template-columns:1fr .64fr 1fr}

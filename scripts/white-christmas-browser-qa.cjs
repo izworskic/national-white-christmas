@@ -170,6 +170,8 @@ try {
       assert.equal(await page.locator('#odds-history-choices').isVisible(),false);
       const panel=page.locator('#odds-history');
       assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Ornaments overflow');
+      const dateSize=await panel.locator('#odds-from').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+      assert.ok(dateSize>=(width>=768?18:12),'The saved date must stay legible inside the ornament');
       await panel.screenshot({path:path.join(out,'ornaments-'+width+'.png'),animations:'disabled'});
       await history([visit('10-01',0),visit('12-09',45),visit('12-10',40),visit('12-15',15)]);
       await page.locator('#trend-list button').first().waitFor({state:'visible',timeout:4000});
