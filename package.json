@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "scripts": {
-    "vercel-build": "node scripts/generate-white-christmas-city-pages.mjs && node scripts/enhance-white-christmas-network.mjs && node scripts/clarify-white-christmas-intent.mjs && node scripts/inject-creator-attribution.mjs && node scripts/inject-ga4.mjs && node scripts/roll-white-christmas-season.mjs",
+    "vercel-build": "node scripts/generate-white-christmas-city-pages.mjs && node scripts/enhance-white-christmas-network.mjs && node scripts/clarify-white-christmas-intent.mjs && node scripts/inject-creator-attribution.mjs && node scripts/inject-ga4.mjs && node scripts/roll-white-christmas-season.mjs && node scripts/inject-network-ads.mjs public",
     "test": "node scripts/generate-white-christmas-city-pages.mjs && node scripts/enhance-white-christmas-network.mjs && node scripts/clarify-white-christmas-intent.mjs && node scripts/inject-creator-attribution.mjs && node --test tests/*.test.js",
     "test:live": "node --test tests/live/*.test.js",
     "generate:cities": "node scripts/generate-white-christmas-city-pages.mjs && node scripts/enhance-white-christmas-network.mjs && node scripts/clarify-white-christmas-intent.mjs && node scripts/inject-creator-attribution.mjs",
