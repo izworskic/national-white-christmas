@@ -19,6 +19,10 @@ Preserve existing public canonical URLs unless a migration issue explicitly auth
 
 If any step is red or unknown, do not publish the sitemap URL.
 
+## Value for visitors
+
+Apply the [portfolio decision standard](https://github.com/izworskic/chrisizworski-com/blob/main/docs/DECISION_VALUE.md) to every tool, site and guide. Identify the choice, combine relevant evidence and show what the visitor can decide that a single reading leaves unresolved. For example, distinguish snow falling during a trip from snow still on the ground on Christmas morning. Demonstrate the answer with a changed input and an unknown case. Preserve the existing ownership and release rules.
+
 ## Shared visitor-experience guidance (substantial UI work only)
 
 This repository owns its source, data, deployment and release decisions. The central site does not automatically inject its agent instructions into this repository.
