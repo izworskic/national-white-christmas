@@ -577,6 +577,8 @@ function project(lat,lon){
       clearTimeout(timer);item.pending=false;
       if(selected===item)display(item);
       if(++loaded===cities.length){
+        const comparison=byId("wc-first-comparison");
+        if(comparison)comparison.remove();
         const status=document.querySelector("[data-wc-nat-updated]");
         status.textContent=available===cities.length?"Each dot shows a city estimate. The surrounding area can differ.":available+" of "+cities.length+" estimates available. A dash means no estimate.";
       }

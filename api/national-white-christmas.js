@@ -361,3 +361,6 @@ module.exports=async function handler(req,res){
 };
 
 module.exports._test={assessSnowpack,historyEndYear,storedClimatology,ensembleWeight:ecmwf.ensembleWeight,annualSnowRows,bbox,chooseDecemberOutlook,christmasTarget,containsDecember,cpcPair,decemberPriority,historicalClimatology,historicalSummary,historicalConfidence,historyReason,HISTORY_RADIUS_MILES,HISTORY_SEARCH_RADII_MILES,identifyUrl,normalizeOutlookResult,nwsChristmasForecast,outlookAdjustment,probabilityModel,stationRows,stationQuality,chooseSingleStation,weightedBlend,verdict};
+
+// Read-only history and calendar shared by the national HTML response.
+module.exports.pageSources = {storedClimatology, christmasTarget};
