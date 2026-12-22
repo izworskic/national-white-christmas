@@ -13,6 +13,10 @@
     }
   ],
   "functions": {
+    "api/christmas-page.js": {
+      "includeFiles": "public/national-tools/white-christmas/index.html",
+      "maxDuration": 10
+    },
     "api/national-white-christmas.js": {
       "maxDuration": 30
     }
