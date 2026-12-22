@@ -113,7 +113,7 @@ test("inside 8 days the NWS forecast still leads the stage when both are present
 test("the ensemble adds no Vercel function and publishes outside main",()=>{
   const root=path.join(__dirname,"..");
   const vercel=JSON.parse(fs.readFileSync(path.join(root,"vercel.json"),"utf8"));
-  assert.deepEqual(Object.keys(vercel.functions),["api/national-white-christmas.js"]);
+  assert.deepEqual(Object.keys(vercel.functions).sort(),["api/christmas-page.js","api/national-white-christmas.js"]);
   assert.ok(!fs.existsSync(path.join(root,"api/ecmwf-christmas-ensemble.js")),"helper must stay out of api/, where every file becomes a function");
   const wf=fs.readFileSync(path.join(root,".github/workflows/ecmwf-christmas-forecast.yml"),"utf8");
   assert.match(wf,/cron: "23 \*\/3 1-25 12 \*"/); // every 3 h in Dec 1-25: GitHub skipped or delayed many twice-daily runs
