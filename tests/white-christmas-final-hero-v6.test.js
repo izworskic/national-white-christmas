@@ -35,3 +35,14 @@ test("social cards use the same final hero artwork",()=>{
   assert.match(html,/name="twitter:card" content="summary_large_image"/);
   assert.match(html,/name="twitter:image" content="https:\/\/chrisizworski\.com\/assets\/white-christmas-hero-final\.webp"/);
 });
+
+test("preview, hero and calculator agree on the actual image",()=>{
+  const nodes=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])["@graph"];
+  const page=nodes.find(n=>n["@type"]==="WebPage");
+  const app=nodes.find(n=>n["@type"]==="SoftwareApplication");
+  const picture=page.primaryImageOfPage;
+  assert.equal(page.image["@id"],picture.contentUrl);
+  assert.deepEqual(app.image,page.image);
+  assert.equal(picture["@id"],picture.contentUrl);
+  assert.ok(html.includes('<img src="'+new URL(picture.contentUrl).pathname+'" width="'+picture.width+'" height="'+picture.height+'"'));
+});
