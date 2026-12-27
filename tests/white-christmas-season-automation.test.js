@@ -99,3 +99,27 @@ test('forecast answer initializes at each season boundary and follows selection 
  buttons[0].click();assert.equal(status(),'Christmas Day');
  now=Date.parse('2026-12-26T00:00:00Z');events.visibilitychange();assert.equal(status(),'Not forecastable yet');
 });
+
+test("search titles, dates and images survive a repeat build in future seasons",async t=>{
+ const {rollSeasonMarkup}=await getSeason();
+ const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"christmas-intent-"));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const folder=path.join(dir,"public/national-tools/white-christmas");
+ fs.mkdirSync(path.join(folder,"forecast"),{recursive:true});
+ fs.mkdirSync(path.join(dir,"scripts"));
+ for(const script of ["clarify-white-christmas-intent.mjs","white-christmas-season-year.mjs"])
+   fs.copyFileSync(path.join(root,"scripts",script),path.join(dir,"scripts",script));
+ const again=()=>execFileSync(process.execPath,["scripts/clarify-white-christmas-intent.mjs"],{cwd:dir,stdio:"pipe"});
+ for(const year of [2027,2028]){
+   const pages=["index.html","forecast/index.html"].map(file=>{
+     const html=rollSeasonMarkup(get("public/national-tools/white-christmas/"+file),year,(year-1)+"-12-26");
+     const target=path.join(folder,file);
+     fs.writeFileSync(target,html);
+     return {target,html};
+   });
+   again();
+   for(const {target,html} of pages)assert.equal(fs.readFileSync(target,"utf8"),html);
+   fs.writeFileSync(pages[0].target,pages[0].html.replace("Snow Odds: White Christmas Calculator","different topic"));
+   assert.throws(again,/missing hub title/);
+ }
+});

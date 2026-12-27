@@ -1,13 +1,24 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { BASE_YEAR, rollSeasonMarkup } from './white-christmas-season-year.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const hubPath = path.join(root, 'public/national-tools/white-christmas/index.html');
 const forecastPath = path.join(root, 'public/national-tools/white-christmas/forecast/index.html');
 
+// A second production build reads pages whose titles and dates have already
+// advanced. Require the same wording, permitting only the season transform.
+function hasIntent(html, expected) {
+  if (html.includes(expected)) return true;
+  const year = Number(html.match(/<title>[^<]*Christmas (\d{4})\b/)?.[1]);
+  const date = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1];
+  return year > BASE_YEAR && year <= 2100 && Boolean(date) &&
+    html.includes(rollSeasonMarkup(expected, year, date));
+}
+
 function replaceRequired(html, before, after, label) {
-  if (!html.includes(before) && html.includes(after)) return html;
+  if (!html.includes(before) && hasIntent(html, after)) return html;
   if (!html.includes(before)) throw new Error(`White Christmas intent pass: missing ${label}`);
   return html.replaceAll(before, after);
 }
@@ -58,7 +69,7 @@ forecast = replaceRequired(
   'forecast title',
 );
 const forecastDescription = '<meta name="description" content="Will it snow on Christmas 2026? Compare snowfall with snow on the ground, check odds by city or ZIP, and see when a real forecast becomes useful.">';
-if (!forecast.includes(forecastDescription)) {
+if (!hasIntent(forecast, forecastDescription)) {
   const descriptionLegacy = [
     '<meta name="description" content="Will it snow on Christmas 2026? Check local historical snow odds now, then follow snowpack and the Christmas-week forecast as December 25 approaches.">',
     '<meta name="description" content="Will it snow on Christmas 2026 where you live? Enter your city or ZIP for historical 1-inch snow-cover odds, then follow the forecast as December 25 nears.">',
