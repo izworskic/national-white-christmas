@@ -10,6 +10,9 @@ const forecastPath = path.join(root, 'public/national-tools/white-christmas/fore
 // A second production build reads pages whose titles and dates have already
 // advanced. Require the same wording, permitting only the season transform.
 function hasIntent(html, expected) {
+  // A second build can read the completed metadata. Only ignore the new
+  // trailing credit in meta content when comparing the exact intent text.
+  html = html.replace(/(<meta\b[^>]*\bcontent="[^"]*?)(?: \| Chris Izworski| By Chris Izworski\.| — Chris Izworski\.)(")/gi, '$1$2');
   if (html.includes(expected)) return true;
   const year = Number(html.match(/<title>[^<]*Christmas (\d{4})\b/)?.[1]);
   const date = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1];
