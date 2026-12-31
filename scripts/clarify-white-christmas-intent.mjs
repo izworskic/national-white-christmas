@@ -28,7 +28,7 @@ hub = hub.replaceAll("White Christmas Calculator 2026: Local Snow Odds","Christm
 hub = replaceRequired(
   hub,
   '<title>Will I Have a White Christmas? | Chris Izworski</title>',
-  '<title>Christmas 2026 Snow Odds: White Christmas Calculator</title>',
+  '<title>Christmas 2026 Snow Odds: White Christmas Calculator | Chris Izworski</title>',
   'hub title',
 );
 hub = replaceRequired(
