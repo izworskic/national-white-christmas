@@ -6,7 +6,7 @@ const hub = fs.readFileSync('public/national-tools/white-christmas/index.html', 
 const forecast = fs.readFileSync('public/national-tools/white-christmas/forecast/index.html', 'utf8');
 
 test('White Christmas hub owns calculator/local-odds intent', () => {
-  assert.match(hub, /<title>Christmas 2026 Snow Odds: White Christmas Calculator<\/title>/);
+  assert.match(hub, /<title>Christmas 2026 Snow Odds: White Christmas Calculator \| Chris Izworski<\/title>/);
   assert.match(hub, /<h1>White Christmas Calculator 2026<\/h1>/);
   assert.match(hub, /Enter your city, state or ZIP/i);
   assert.match(hub, /<link rel="canonical" href="https:\/\/chrisizworski\.com\/national-tools\/white-christmas\/">/);
@@ -29,4 +29,4 @@ test('calculator and forecast keep distinct canonical ownership', () => {
   );
 });
 
-test('Michigan question-led metadata preserves distinct canonical and historical scope',()=>{const mi=fs.readFileSync('public/white-christmas-michigan/index.html','utf8');assert.match(mi,/<title>Will Michigan Have a White Christmas in 2026\? City Odds<\/title>/);assert.match(mi,/Compare historical city odds/);assert.match(mi,/34\.7% historical probability/);assert.match(mi,/https:\/\/chrisizworski\.com\/white-christmas-michigan\//);assert.match(hub,/snow-on-the-ground odds/);assert.match(hub,/not an official NOAA Christmas forecast/);});
+test('Michigan question-led metadata preserves distinct canonical and historical scope',()=>{const mi=fs.readFileSync('public/white-christmas-michigan/index.html','utf8');assert.match(mi,/<title>Will Michigan Have a White Christmas in 2026\? City Odds \| Chris Izworski<\/title>/);assert.match(mi,/Compare historical city odds/);assert.match(mi,/34\.7% historical probability/);assert.match(mi,/https:\/\/chrisizworski\.com\/white-christmas-michigan\//);assert.match(hub,/snow-on-the-ground odds/);assert.match(hub,/not an official NOAA Christmas forecast/);});
